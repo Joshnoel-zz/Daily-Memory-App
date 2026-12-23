@@ -125,6 +125,8 @@
       font-weight: 800;
       font-size: 0.9rem;
       white-space: nowrap;
+      border: none;
+      cursor: pointer;
     }
 
     .filter-row {
@@ -203,6 +205,61 @@
       white-space: nowrap;
     }
     .status-pill.done { background: var(--success-bg); color: var(--success-text); }
+
+    /* Activity Calendar Section */
+    .calendar-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 20px;
+      box-shadow: var(--shadow);
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-header h3 { margin: 0; font-size: 1.1rem; }
+    .cal-summary {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-weekdays div {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+    .cal-day.empty { background: transparent; }
+    .cal-day.today { outline: 2.5px solid var(--primary); color: var(--text); font-weight: 800; }
+    .cal-day.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+    }
+    .cal-day.active.today { outline-offset: 2px; }
 
     /* Shared Game UI */
     .controls-row {
@@ -283,8 +340,8 @@
       background: var(--surface);
       border: 2.5px solid var(--border);
       border-radius: 18px;
-      padding: 28px 14px;
-      font-size: 1.3rem;
+      padding: 24px 12px;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
@@ -410,13 +467,6 @@
       cursor: pointer;
     }
     .kb-key.wide { max-width: 68px; background: var(--surface-alt); }
-
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      padding: 14px;
-    }
   </style>
 </head>
 <body>
@@ -437,9 +487,9 @@
       <div class="welcome-card">
         <div>
           <h2 id="greetingText">Good day!</h2>
-          <p id="dateText">Choose a calm exercise below.</p>
+          <p id="dateText">Choose a game below.</p>
         </div>
-        <div class="streak-pill" id="streakBadge">🔥 0 days</div>
+        <button class="streak-pill" id="streakBadge" onclick="document.getElementById('calendarCard').scrollIntoView({behavior:'smooth'})">🔥 0 days</button>
       </div>
 
       <div class="filter-row" id="filterRow">
@@ -451,17 +501,33 @@
       </div>
 
       <div class="game-list" id="gameList"></div>
+
+      <!-- MONTHLY ACTIVITY CALENDAR -->
+      <div class="calendar-card" id="calendarCard">
+        <div class="cal-header">
+          <h3 id="calMonthTitle">This Month</h3>
+          <span class="cal-summary" id="calDaysCount">0 days logged</span>
+        </div>
+        <div class="cal-weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
     </section>
 
     <!-- ODD ONE OUT -->
     <section id="oddView" class="hidden">
       <div class="controls-row">
-        <span style="font-weight:700; color:var(--text-muted);" id="oddProgress">Round 1 of 4</span>
+        <div class="segmented">
+          <button id="oddEasyBtn" class="active" onclick="setOddDiff('easy')">Easy (4)</button>
+          <button id="oddHardBtn" onclick="setOddDiff('hard')">Challenging (6)</button>
+        </div>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="openOddGame()">Shuffle Set</button>
           <button class="btn btn-soft" onclick="oddHint()">Hint</button>
         </div>
       </div>
+      <div style="text-align:center; font-weight:700; color:var(--text-muted); margin-bottom:6px;" id="oddProgress">Round 1 of 4</div>
       <div id="oddBanner" class="banner hidden"></div>
       <div id="oddNudge" class="nudge-banner hidden"></div>
       <h3 style="text-align:center; margin: 10px 0 4px; font-size:1.3rem;">Which word does not belong?</h3>
@@ -502,7 +568,7 @@
       <div class="controls-row">
         <div class="segmented">
           <button id="s4Btn" class="active" onclick="setSudokuSize(4)">4×4 Gentle</button>
-          <button id="s9Btn" onclick="setSudokuSize(9)">9×9 Classic</button>
+          <button id="s9Btn" class="active" onclick="setSudokuSize(9)">9×9 Classic</button>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="shuffleSudoku()">Shuffle</button>
@@ -540,8 +606,6 @@
     </section>
   </main>
 
-  <footer>No timers • No ads • Gentle, errorless play • Works offline</footer>
-
   <script>
     /* =====================================================================
        SCALABLE GAME REGISTRY
@@ -576,7 +640,7 @@
       localStorage.setItem('dm_contrast', document.body.classList.contains('high-contrast') ? '1' : '0');
     }
 
-    /* Storage & Streak */
+    /* Storage, Streak & Monthly Activity Log */
     function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -587,19 +651,64 @@
     function saveJSON(k, v) { localStorage.setItem('dm_' + k, JSON.stringify(v)); }
 
     function markDone(gameId) {
-      const key = 'done_' + todayKey();
+      const tKey = todayKey();
+      const key = 'done_' + tKey;
       const map = loadJSON(key, {});
       if (!map[gameId]) {
         map[gameId] = true;
         saveJSON(key, map);
         const s = loadJSON('streak', { count: 0, last: null });
-        if (s.last !== todayKey()) {
+        if (s.last !== tKey) {
           s.count += 1;
-          s.last = todayKey();
+          s.last = tKey;
           saveJSON('streak', s);
         }
       }
+      // Log date for the monthly calendar
+      const log = loadJSON('activity_dates', {});
+      log[tKey] = true;
+      saveJSON('activity_dates', log);
+
       renderHome();
+    }
+
+    function renderCalendar() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const monthName = now.toLocaleString(undefined, { month: 'long', year: 'numeric' });
+      document.getElementById('calMonthTitle').textContent = monthName;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const log = loadJSON('activity_dates', {});
+      const todayDate = now.getDate();
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      let activeCount = 0;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        cell.textContent = day;
+        if (day === todayDate) cell.classList.add('today');
+        if (log[dateKey]) {
+          cell.classList.add('active');
+          activeCount++;
+        }
+        grid.appendChild(cell);
+      }
+
+      document.getElementById('calDaysCount').textContent =
+        `${activeCount} day${activeCount === 1 ? '' : 's'} logged`;
     }
 
     let currentFilter = 'All';
@@ -653,32 +762,46 @@
           `;
           list.appendChild(btn);
         });
+
+      renderCalendar();
     }
 
-    /* ================= 1. ODD ONE OUT (Expanded Pool + Shuffled) ================= */
+    /* ================= 1. ODD ONE OUT (Easy 4 words / Challenging 6 words) ================= */
     const ODD_POOL = [
-      { words: ["Apple", "Banana", "Chair", "Orange"], answer: 2, reason: "Chair is furniture, while the others are fruits." },
-      { words: ["Violin", "Piano", "Drum", "Hammer"], answer: 3, reason: "Hammer is a tool, while the others are musical instruments." },
-      { words: ["Morning", "Evening", "Noon", "Bicycle"], answer: 3, reason: "Bicycle is for riding, while the others are times of day." },
-      { words: ["Oak", "Pine", "Maple", "Cloud"], answer: 3, reason: "Cloud is in the sky, while the others are trees." },
-      { words: ["Carrot", "Broccoli", "Potato", "Spoon"], answer: 3, reason: "Spoon is silverware, while the others are vegetables." },
-      { words: ["Spring", "Summer", "Winter", "Pillow"], answer: 3, reason: "Pillow is bedding, while the others are seasons." },
-      { words: ["Shirt", "Jacket", "Pants", "River"], answer: 3, reason: "River is water, while the others are clothing." },
-      { words: ["Eagle", "Robin", "Sparrow", "Sofa"], answer: 3, reason: "Sofa is furniture, while the others are birds." },
-      { words: ["Blue", "Green", "Yellow", "Table"], answer: 3, reason: "Table is furniture, while the others are colors." },
-      { words: ["Coffee", "Tea", "Juice", "Book"], answer: 3, reason: "Book is for reading, while the others are drinks." },
-      { words: ["January", "March", "October", "Bicycle"], answer: 3, reason: "Bicycle is a vehicle, while the others are months." },
-      { words: ["Kitchen", "Bedroom", "Garage", "Hat"], answer: 3, reason: "Hat is clothing, while the others are parts of a home." }
+      { category: ["Apple", "Banana", "Orange", "Grape", "Pear"], odd: "Chair", reason: "Chair is furniture, while the others are fruits." },
+      { category: ["Violin", "Piano", "Drum", "Flute", "Guitar"], odd: "Hammer", reason: "Hammer is a tool, while the others are musical instruments." },
+      { category: ["Morning", "Evening", "Noon", "Midnight", "Dawn"], odd: "Bicycle", reason: "Bicycle is for riding, while the others are times of day." },
+      { category: ["Oak", "Pine", "Maple", "Birch", "Cedar"], odd: "Cloud", reason: "Cloud is in the sky, while the others are trees." },
+      { category: ["Carrot", "Broccoli", "Potato", "Celery", "Spinach"], odd: "Spoon", reason: "Spoon is silverware, while the others are vegetables." },
+      { category: ["Spring", "Summer", "Winter", "Autumn", "Fall"], odd: "Pillow", reason: "Pillow is bedding, while the others are seasons." },
+      { category: ["Shirt", "Jacket", "Pants", "Sweater", "Coat"], odd: "River", reason: "River is water, while the others are clothing." },
+      { category: ["Eagle", "Robin", "Sparrow", "Hawk", "Finch"], odd: "Sofa", reason: "Sofa is furniture, while the others are birds." },
+      { category: ["Blue", "Green", "Yellow", "Purple", "Orange"], odd: "Table", reason: "Table is furniture, while the others are colors." },
+      { category: ["Coffee", "Tea", "Juice", "Milk", "Water"], odd: "Book", reason: "Book is for reading, while the others are drinks." },
+      { category: ["January", "March", "October", "June", "April"], odd: "Bicycle", reason: "Bicycle is a vehicle, while the others are months." },
+      { category: ["Kitchen", "Bedroom", "Garage", "Attic", "Den"], odd: "Hat", reason: "Hat is clothing, while the others are parts of a home." }
     ];
+    let oddDiff = 'easy';
     let oddSet = [];
     let oddIdx = 0;
 
+    function setOddDiff(diff) {
+      oddDiff = diff;
+      document.getElementById('oddEasyBtn').classList.toggle('active', diff === 'easy');
+      document.getElementById('oddHardBtn').classList.toggle('active', diff === 'hard');
+      openOddGame();
+    }
+
     function openOddGame() {
       openView('oddView', 'Odd One Out');
+      document.getElementById('oddEasyBtn').classList.toggle('active', oddDiff === 'easy');
+      document.getElementById('oddHardBtn').classList.toggle('active', oddDiff === 'hard');
+      const neededCats = oddDiff === 'easy' ? 3 : 5;
+
       oddSet = shuffleArray(ODD_POOL).slice(0, 4).map(item => {
-        const answerWord = item.words[item.answer];
-        const shuffledWords = shuffleArray(item.words);
-        return { words: shuffledWords, answer: shuffledWords.indexOf(answerWord), reason: item.reason };
+        const chosen = shuffleArray(item.category).slice(0, neededCats);
+        const words = shuffleArray([...chosen, item.odd]);
+        return { words, answer: words.indexOf(item.odd), reason: item.reason };
       });
       oddIdx = 0;
       renderOddRound();
@@ -806,7 +929,7 @@
       }
     }
 
-    /* ================= 3. GENTLE SUDOKU (Multiple Puzzles + Shuffle) ================= */
+    /* ================= 3. GENTLE SUDOKU ================= */
     const SUDOKU_BANK = {
       4: [
         { p: "1004002003004001", s: "1234342123144123" },
@@ -903,7 +1026,7 @@
     }
     function resetSudoku() { loadSudoku(sSize, sIdx); }
 
-    /* ================= 4. MINI CROSSWORD (Multiple Puzzles + Shuffle) ================= */
+    /* ================= 4. MINI CROSSWORD ================= */
     const CW_BANK = [
       {
         grid: ["SPARE","PARED","AREAS","REAMS","EDGES"],
