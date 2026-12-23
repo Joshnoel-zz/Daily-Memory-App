@@ -471,9 +471,12 @@
       <div id="oddNudge" class="nudge-banner hidden"></div>
       <h3 style="text-align:center; margin: 10px 0 4px; font-size:1.3rem;">Which word does not belong?</h3>
       <div class="odd-grid" id="oddGrid"></div>
-      <div style="text-align:center;">
+       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:8px;">
         <button id="oddNextBtn" class="btn btn-primary hidden" onclick="nextOddRound()">Next Round →</button>
+        <button id="oddReplayBtn" class="btn btn-primary hidden" onclick="openOddGame()">Play Again</button>
+        <button id="oddHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
       </div>
+
     </section>
 
     <!-- PATTERN SEQUENCE -->
