@@ -32,9 +32,7 @@
       --font-scale: 1;
     }
 
-    body.large-text {
-      --font-scale: 1.16;
-    }
+    body.large-text { --font-scale: 1.16; }
 
     body.high-contrast {
       --bg: #0B1215;
@@ -80,8 +78,7 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
 
-    .header-left { display: flex; align-items: center; gap: 10px; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-left, .header-right { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn, .back-btn {
       background: rgba(255,255,255,0.2);
@@ -151,11 +148,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .game-list { display: flex; flex-direction: column; gap: 14px; }
 
@@ -271,6 +264,14 @@
       margin-bottom: 14px;
     }
 
+    .action-footer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
     /* Odd One Out */
     .odd-grid {
       display: grid;
@@ -289,16 +290,8 @@
       cursor: pointer;
       box-shadow: var(--shadow);
     }
-    .odd-card.correct {
-      background: var(--success-bg);
-      border-color: #22C55E;
-      color: var(--success-text);
-    }
-    .odd-card.nudge {
-      background: var(--nudge-bg);
-      border-color: var(--nudge-border);
-      color: var(--nudge-text);
-    }
+    .odd-card.correct { background: var(--success-bg); border-color: #22C55E; color: var(--success-text); }
+    .odd-card.nudge { background: var(--nudge-bg); border-color: var(--nudge-border); color: var(--nudge-text); }
 
     /* Pattern Sequence */
     .pattern-grid {
@@ -401,7 +394,6 @@
     .cw-cell.active-word { background: var(--primary-soft); }
     .cw-cell.selected { outline: 3px solid var(--primary); z-index: 2; }
     .cw-cell.nudge { background: var(--nudge-bg) !important; color: var(--nudge-text) !important; }
-    .cw-num { position: absolute; top: 2px; left: 4px; font-size: 10px; font-weight: 700; color: var(--text-muted); }
 
     .keyboard { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .kb-row { display: flex; justify-content: center; gap: 5px; }
@@ -465,25 +457,30 @@
     <section id="oddView" class="hidden">
       <div class="controls-row">
         <span style="font-weight:700; color:var(--text-muted);" id="oddProgress">Round 1 of 4</span>
-        <button class="btn btn-soft" onclick="oddHint()">Hint</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="openOddGame()">Shuffle Set</button>
+          <button class="btn btn-soft" onclick="oddHint()">Hint</button>
+        </div>
       </div>
       <div id="oddBanner" class="banner hidden"></div>
       <div id="oddNudge" class="nudge-banner hidden"></div>
       <h3 style="text-align:center; margin: 10px 0 4px; font-size:1.3rem;">Which word does not belong?</h3>
       <div class="odd-grid" id="oddGrid"></div>
-       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:8px;">
+      <div class="action-footer">
         <button id="oddNextBtn" class="btn btn-primary hidden" onclick="nextOddRound()">Next Round →</button>
-        <button id="oddReplayBtn" class="btn btn-primary hidden" onclick="openOddGame()">Play Again</button>
+        <button id="oddReplayBtn" class="btn btn-primary hidden" onclick="openOddGame()">Play Again (New Shuffle)</button>
         <button id="oddHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
       </div>
-
     </section>
 
     <!-- PATTERN SEQUENCE -->
     <section id="patternView" class="hidden">
       <div class="controls-row">
         <span style="font-weight:700; color:var(--text-muted);" id="patLevelText">Length: 3 steps</span>
-        <button class="btn btn-primary" onclick="playPattern()">Watch Again</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="shufflePattern()">New Shuffle</button>
+          <button class="btn btn-primary" onclick="playPattern()">Watch Again</button>
+        </div>
       </div>
       <div id="patBanner" class="banner hidden"></div>
       <div id="patNudge" class="nudge-banner hidden"></div>
@@ -494,8 +491,9 @@
         <button class="pad" style="background:#D97706;" onclick="tapPad(2)">3</button>
         <button class="pad" style="background:#7C3AED;" onclick="tapPad(3)">4</button>
       </div>
-      <div style="text-align:center;">
-        <button id="patStartBtn" class="btn btn-primary" style="padding:14px 28px; font-size:1.1rem;" onclick="startPatternGame()">Start Pattern</button>
+      <div class="action-footer">
+        <button id="patStartBtn" class="btn btn-primary" style="padding:12px 24px;" onclick="startPatternGame()">Start Pattern</button>
+        <button id="patHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
       </div>
     </section>
 
@@ -507,6 +505,7 @@
           <button id="s9Btn" onclick="setSudokuSize(9)">9×9 Classic</button>
         </div>
         <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="shuffleSudoku()">Shuffle</button>
           <button class="btn btn-soft" onclick="sudokuHint()">Hint</button>
           <button class="btn" onclick="resetSudoku()">Clear</button>
         </div>
@@ -514,6 +513,10 @@
       <div id="sudokuBanner" class="banner hidden">🎉 Wonderful job! Sudoku complete.</div>
       <div id="sudokuGrid" class="sudoku-grid size-4"></div>
       <div id="sudokuNumpad" class="numpad"></div>
+      <div class="action-footer hidden" id="sudokuEndActions">
+        <button class="btn btn-primary" onclick="shuffleSudoku()">Play Again (New Shuffle)</button>
+        <button class="btn" onclick="showHome()">← Back to Home</button>
+      </div>
     </section>
 
     <!-- MINI CROSSWORD -->
@@ -521,6 +524,7 @@
       <div class="controls-row">
         <button class="btn" onclick="toggleCwDir()">Direction: <span id="cwDirLabel">Across</span></button>
         <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="shuffleCrossword()">Shuffle</button>
           <button class="btn btn-soft" onclick="cwHint()">Hint</button>
           <button class="btn" onclick="cwCheck()">Check</button>
         </div>
@@ -529,6 +533,10 @@
       <div class="clue-bar" id="activeClueText" onclick="toggleCwDir()">Tap a square to begin</div>
       <div id="cwGrid" class="cw-grid"></div>
       <div class="keyboard" id="cwKeyboard"></div>
+      <div class="action-footer hidden" id="cwEndActions">
+        <button class="btn btn-primary" onclick="shuffleCrossword()">Play Again (New Puzzle)</button>
+        <button class="btn" onclick="showHome()">← Back to Home</button>
+      </div>
     </section>
   </main>
 
@@ -537,42 +545,23 @@
   <script>
     /* =====================================================================
        SCALABLE GAME REGISTRY
-       Drop new games here to automatically add them to the dashboard.
     ===================================================================== */
     const GAME_REGISTRY = [
-      {
-        id: 'odd',
-        title: 'Odd One Out',
-        subtitle: 'Spot the word that does not belong',
-        category: 'Thinking',
-        icon: '🧩',
-        open: openOddGame
-      },
-      {
-        id: 'pattern',
-        title: 'Pattern Sequence',
-        subtitle: 'Calm visual & number memory',
-        category: 'Memory',
-        icon: '🎨',
-        open: openPatternGame
-      },
-      {
-        id: 'sudoku',
-        title: 'Gentle Sudoku',
-        subtitle: '4×4 Quick or 9×9 Classic logic',
-        category: 'Logic',
-        icon: '🔢',
-        open: openSudoku
-      },
-      {
-        id: 'crossword',
-        title: 'Mini Crossword',
-        subtitle: 'Short 5×5 daily word recall',
-        category: 'Words',
-        icon: '✏️',
-        open: openCrossword
-      }
+      { id: 'odd', title: 'Odd One Out', subtitle: 'Spot the word that does not belong', category: 'Thinking', icon: '🧩', open: openOddGame },
+      { id: 'pattern', title: 'Pattern Sequence', subtitle: 'Calm visual & number memory', category: 'Memory', icon: '🎨', open: openPatternGame },
+      { id: 'sudoku', title: 'Gentle Sudoku', subtitle: '4×4 Quick or 9×9 Classic logic', category: 'Logic', icon: '🔢', open: openSudoku },
+      { id: 'crossword', title: 'Mini Crossword', subtitle: 'Short 5×5 daily word recall', category: 'Words', icon: '✏️', open: openCrossword }
     ];
+
+    /* Helper: Fisher-Yates shuffle */
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
 
     /* Accessibility Preferences */
     if (localStorage.getItem('dm_large') === '1') document.body.classList.add('large-text');
@@ -666,26 +655,42 @@
         });
     }
 
-    /* ================= 1. ODD ONE OUT ================= */
-    const ODD_ROUNDS = [
+    /* ================= 1. ODD ONE OUT (Expanded Pool + Shuffled) ================= */
+    const ODD_POOL = [
       { words: ["Apple", "Banana", "Chair", "Orange"], answer: 2, reason: "Chair is furniture, while the others are fruits." },
       { words: ["Violin", "Piano", "Drum", "Hammer"], answer: 3, reason: "Hammer is a tool, while the others are musical instruments." },
       { words: ["Morning", "Evening", "Noon", "Bicycle"], answer: 3, reason: "Bicycle is for riding, while the others are times of day." },
-      { words: ["Oak", "Pine", "Maple", "Cloud"], answer: 3, reason: "Cloud is in the sky, while the others are trees." }
+      { words: ["Oak", "Pine", "Maple", "Cloud"], answer: 3, reason: "Cloud is in the sky, while the others are trees." },
+      { words: ["Carrot", "Broccoli", "Potato", "Spoon"], answer: 3, reason: "Spoon is silverware, while the others are vegetables." },
+      { words: ["Spring", "Summer", "Winter", "Pillow"], answer: 3, reason: "Pillow is bedding, while the others are seasons." },
+      { words: ["Shirt", "Jacket", "Pants", "River"], answer: 3, reason: "River is water, while the others are clothing." },
+      { words: ["Eagle", "Robin", "Sparrow", "Sofa"], answer: 3, reason: "Sofa is furniture, while the others are birds." },
+      { words: ["Blue", "Green", "Yellow", "Table"], answer: 3, reason: "Table is furniture, while the others are colors." },
+      { words: ["Coffee", "Tea", "Juice", "Book"], answer: 3, reason: "Book is for reading, while the others are drinks." },
+      { words: ["January", "March", "October", "Bicycle"], answer: 3, reason: "Bicycle is a vehicle, while the others are months." },
+      { words: ["Kitchen", "Bedroom", "Garage", "Hat"], answer: 3, reason: "Hat is clothing, while the others are parts of a home." }
     ];
+    let oddSet = [];
     let oddIdx = 0;
 
     function openOddGame() {
       openView('oddView', 'Odd One Out');
+      oddSet = shuffleArray(ODD_POOL).slice(0, 4).map(item => {
+        const answerWord = item.words[item.answer];
+        const shuffledWords = shuffleArray(item.words);
+        return { words: shuffledWords, answer: shuffledWords.indexOf(answerWord), reason: item.reason };
+      });
       oddIdx = 0;
       renderOddRound();
     }
     function renderOddRound() {
-      const r = ODD_ROUNDS[oddIdx];
-      document.getElementById('oddProgress').textContent = `Round ${oddIdx+1} of ${ODD_ROUNDS.length}`;
+      const r = oddSet[oddIdx];
+      document.getElementById('oddProgress').textContent = `Round ${oddIdx+1} of ${oddSet.length}`;
       document.getElementById('oddBanner').classList.add('hidden');
       document.getElementById('oddNudge').classList.add('hidden');
       document.getElementById('oddNextBtn').classList.add('hidden');
+      document.getElementById('oddReplayBtn').classList.add('hidden');
+      document.getElementById('oddHomeBtn').classList.add('hidden');
 
       const grid = document.getElementById('oddGrid');
       grid.innerHTML = '';
@@ -697,13 +702,17 @@
           if (i === r.answer) {
             b.classList.add('correct');
             const ban = document.getElementById('oddBanner');
-            ban.textContent = `✓ Nice catch! ${r.reason}`;
-            ban.classList.remove('hidden');
             document.getElementById('oddNudge').classList.add('hidden');
-            if (oddIdx < ODD_ROUNDS.length - 1) {
+            if (oddIdx < oddSet.length - 1) {
+              ban.textContent = `✓ Nice catch! ${r.reason}`;
+              ban.classList.remove('hidden');
               document.getElementById('oddNextBtn').classList.remove('hidden');
             } else {
               markDone('odd');
+              ban.textContent = `🎉 You finished all rounds! ${r.reason}`;
+              ban.classList.remove('hidden');
+              document.getElementById('oddReplayBtn').classList.remove('hidden');
+              document.getElementById('oddHomeBtn').classList.remove('hidden');
             }
           } else {
             b.classList.add('nudge');
@@ -717,7 +726,7 @@
     }
     function oddHint() {
       const n = document.getElementById('oddNudge');
-      n.textContent = `Hint: ${ODD_ROUNDS[oddIdx].reason}`;
+      n.textContent = `Hint: ${oddSet[oddIdx].reason}`;
       n.classList.remove('hidden');
     }
     function nextOddRound() { oddIdx++; renderOddRound(); }
@@ -732,7 +741,15 @@
       openView('patternView', 'Pattern Sequence');
       document.getElementById('patBanner').classList.add('hidden');
       document.getElementById('patNudge').classList.add('hidden');
+      document.getElementById('patHomeBtn').classList.add('hidden');
+      document.getElementById('patStartBtn').textContent = 'Start Pattern';
+      document.getElementById('patStartBtn').classList.remove('hidden');
       document.getElementById('patLevelText').textContent = `Length: ${patLen} steps`;
+    }
+    function shufflePattern() {
+      patLen = 3;
+      document.getElementById('patLevelText').textContent = `Length: ${patLen} steps`;
+      startPatternGame();
     }
     function startPatternGame() {
       patSeq = Array.from({ length: patLen }, () => Math.floor(Math.random() * 4));
@@ -740,6 +757,7 @@
       document.getElementById('patBanner').classList.add('hidden');
       document.getElementById('patNudge').classList.add('hidden');
       document.getElementById('patStartBtn').classList.add('hidden');
+      document.getElementById('patHomeBtn').classList.add('hidden');
       playPattern();
     }
     function playPattern() {
@@ -778,6 +796,7 @@
           document.getElementById('patLevelText').textContent = `Next length: ${patLen} steps`;
           document.getElementById('patStartBtn').textContent = 'Play Next Pattern';
           document.getElementById('patStartBtn').classList.remove('hidden');
+          document.getElementById('patHomeBtn').classList.remove('hidden');
         }
       } else {
         const nudge = document.getElementById('patNudge');
@@ -787,27 +806,50 @@
       }
     }
 
-    /* ================= 3. GENTLE SUDOKU ================= */
-    const SUDOKU_DATA = {
-      4: { p: "1004002003004001", s: "1234342123144123" },
-      9: {
-        p: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
-        s: "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
-      }
+    /* ================= 3. GENTLE SUDOKU (Multiple Puzzles + Shuffle) ================= */
+    const SUDOKU_BANK = {
+      4: [
+        { p: "1004002003004001", s: "1234342123144123" },
+        { p: "0230400220040310", s: "1234413224133341" },
+        { p: "0301100300422010", s: "4321124331422413" }
+      ],
+      9: [
+        {
+          p: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+          s: "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
+        },
+        {
+          p: "000260701680070090190004500820100040004602900050003028009300074040050036703018000",
+          s: "435269781682571493197834562826195347374682915951743628519326874248957136763418259"
+        },
+        {
+          p: "020608000580009700000040000370000500600000004008000013000020000009800036000306090",
+          s: "123678945584239761967145328372461589691583274458792613836924157219857436745316892"
+        }
+      ]
     };
-    let sSize = 4, sGiven = [], sBoard = [], sSol = "", sSel = null;
+    let sSize = 4, sIdx = 0, sGiven = [], sBoard = [], sSol = "", sSel = null;
 
-    function openSudoku() { openView('sudokuView', 'Gentle Sudoku'); setSudokuSize(sSize); }
-    function setSudokuSize(sz) {
-      sSize = sz;
+    function openSudoku() { openView('sudokuView', 'Gentle Sudoku'); loadSudoku(sSize, sIdx); }
+    function setSudokuSize(sz) { sSize = sz; sIdx = 0; loadSudoku(sz, 0); }
+    function shuffleSudoku() {
+      const bank = SUDOKU_BANK[sSize];
+      let next = Math.floor(Math.random() * bank.length);
+      if (bank.length > 1 && next === sIdx) next = (next + 1) % bank.length;
+      sIdx = next;
+      loadSudoku(sSize, sIdx);
+    }
+    function loadSudoku(sz, idx) {
       document.getElementById('s4Btn').classList.toggle('active', sz === 4);
       document.getElementById('s9Btn').classList.toggle('active', sz === 9);
-      const d = SUDOKU_DATA[sz];
+      const d = SUDOKU_BANK[sz][idx];
       sGiven = d.p.split('');
       sSol = d.s;
       sBoard = [...sGiven];
       sSel = null;
       document.getElementById('sudokuGrid').className = `sudoku-grid size-${sz}`;
+      document.getElementById('sudokuBanner').classList.add('hidden');
+      document.getElementById('sudokuEndActions').classList.add('hidden');
       buildSNumPad();
       renderSudoku();
     }
@@ -816,15 +858,12 @@
       p.innerHTML = '';
       for (let i = 1; i <= sSize; i++) {
         const b = document.createElement('button');
-        b.className = 'num-btn';
-        b.textContent = i;
+        b.className = 'num-btn'; b.textContent = i;
         b.onclick = () => inputSudoku(String(i));
         p.appendChild(b);
       }
       const e = document.createElement('button');
-      e.className = 'num-btn';
-      e.style.fontSize = '0.95rem';
-      e.textContent = 'Clear';
+      e.className = 'num-btn'; e.style.fontSize = '0.95rem'; e.textContent = 'Clear';
       e.onclick = () => inputSudoku('0');
       p.appendChild(e);
     }
@@ -848,6 +887,7 @@
       renderSudoku();
       const won = sBoard.join('') === sSol;
       document.getElementById('sudokuBanner').classList.toggle('hidden', !won);
+      document.getElementById('sudokuEndActions').classList.toggle('hidden', !won);
       if (won) markDone('sudoku');
     }
     function sudokuHint() {
@@ -857,44 +897,99 @@
       renderSudoku();
       if (sBoard.join('') === sSol) {
         document.getElementById('sudokuBanner').classList.remove('hidden');
+        document.getElementById('sudokuEndActions').classList.remove('hidden');
         markDone('sudoku');
       }
     }
-    function resetSudoku() { setSudokuSize(sSize); document.getElementById('sudokuBanner').classList.add('hidden'); }
+    function resetSudoku() { loadSudoku(sSize, sIdx); }
 
-    /* ================= 4. MINI CROSSWORD ================= */
-    const CW_PUZZLE = {
-      grid: ["SPARE","PARED","AREAS","REAMS","EDGES"],
-      clues: {
-        across: [
-          { num: 1, r: 0, text: "Extra tire in the trunk" },
-          { num: 6, r: 1, text: "Peeled or trimmed down" },
-          { num: 7, r: 2, text: "Regions or neighborhoods" },
-          { num: 8, r: 3, text: "Large stacks of paper" },
-          { num: 9, r: 4, text: "Borders or rims" }
-        ],
-        down: [
-          { num: 1, c: 0, text: "Extra bowling knockdown" },
-          { num: 2, c: 1, text: "Trimmed, like an apple" },
-          { num: 3, c: 2, text: "Spaces or zones" },
-          { num: 4, c: 3, text: "Packs of 500 sheets" },
-          { num: 5, c: 4, text: "Outer borders" }
-        ]
+    /* ================= 4. MINI CROSSWORD (Multiple Puzzles + Shuffle) ================= */
+    const CW_BANK = [
+      {
+        grid: ["SPARE","PARED","AREAS","REAMS","EDGES"],
+        clues: {
+          across: [
+            { num: 1, text: "Extra tire in the trunk" },
+            { num: 6, text: "Peeled or trimmed down" },
+            { num: 7, text: "Regions or neighborhoods" },
+            { num: 8, text: "Large stacks of paper" },
+            { num: 9, text: "Borders or rims" }
+          ],
+          down: [
+            { num: 1, text: "Extra bowling knockdown" },
+            { num: 2, text: "Trimmed, like an apple" },
+            { num: 3, text: "Spaces or zones" },
+            { num: 4, text: "Packs of 500 sheets" },
+            { num: 5, text: "Outer borders" }
+          ]
+        }
+      },
+      {
+        grid: ["STARE","TAPED","APRON","RELIC","EDITS"],
+        clues: {
+          across: [
+            { num: 1, text: "Look steadily without blinking" },
+            { num: 6, text: "Recorded or sealed with Scotch" },
+            { num: 7, text: "Kitchen garment for cooking" },
+            { num: 8, text: "Object from the distant past" },
+            { num: 9, text: "Fixes or polishes writing" }
+          ],
+          down: [
+            { num: 1, text: "Gaze intently" },
+            { num: 2, text: "Fastened with adhesive" },
+            { num: 3, text: "Baker's cover-up" },
+            { num: 4, text: "Historical artifact" },
+            { num: 5, text: "Revisions to a draft" }
+          ]
+        }
+      },
+      {
+        grid: ["RATES","ABIDE","TIMER","EDITS","SENSE"],
+        clues: {
+          across: [
+            { num: 1, text: "Fees or scores" },
+            { num: 6, text: "Follow the rules (___ by)" },
+            { num: 7, text: "Oven countdown gadget" },
+            { num: 8, text: "Changes made to text" },
+            { num: 9, text: "Sight, sound, or touch" }
+          ],
+          down: [
+            { num: 1, text: "Evaluates or prices" },
+            { num: 2, text: "Tolerate or put up with" },
+            { num: 3, text: "Kitchen clock for baking" },
+            { num: 4, text: "Proofreading fixes" },
+            { num: 5, text: "Good judgment or meaning" }
+          ]
+        }
       }
-    };
-    let cwEntries = Array(25).fill(''), cwDir = 'across', cwSel = { r: 0, c: 0 }, cwNudge = false;
+    ];
+    let cwIdx = 0, cwEntries = Array(25).fill(''), cwDir = 'across', cwSel = { r: 0, c: 0 }, cwNudge = false;
 
     function openCrossword() {
       openView('crosswordView', 'Mini Crossword');
       buildCwKeyboard();
+      loadCw(cwIdx);
+    }
+    function shuffleCrossword() {
+      let next = Math.floor(Math.random() * CW_BANK.length);
+      if (CW_BANK.length > 1 && next === cwIdx) next = (next + 1) % CW_BANK.length;
+      cwIdx = next;
+      loadCw(cwIdx);
+    }
+    function loadCw(idx) {
+      cwEntries = Array(25).fill('');
+      cwDir = 'across';
+      cwSel = { r: 0, c: 0 };
+      cwNudge = false;
+      document.getElementById('cwBanner').classList.add('hidden');
+      document.getElementById('cwEndActions').classList.add('hidden');
       renderCw();
     }
     function buildCwKeyboard() {
       const kb = document.getElementById('cwKeyboard');
       if (kb.children.length) return;
       ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].forEach((row, i) => {
-        const d = document.createElement('div');
-        d.className = 'kb-row';
+        const d = document.createElement('div'); d.className = 'kb-row';
         row.split('').forEach(ch => {
           const b = document.createElement('button');
           b.className = 'kb-key'; b.textContent = ch;
@@ -912,8 +1007,9 @@
     }
     function toggleCwDir() { cwDir = cwDir === 'across' ? 'down' : 'across'; renderCw(); }
     function renderCw() {
+      const puz = CW_BANK[cwIdx];
       document.getElementById('cwDirLabel').textContent = cwDir === 'across' ? 'Across' : 'Down';
-      const clue = cwDir === 'across' ? CW_PUZZLE.clues.across[cwSel.r] : CW_PUZZLE.clues.down[cwSel.c];
+      const clue = cwDir === 'across' ? puz.clues.across[cwSel.r] : puz.clues.down[cwSel.c];
       document.getElementById('activeClueText').textContent = `${clue.num} ${cwDir==='across'?'Across':'Down'}: ${clue.text}`;
 
       const g = document.getElementById('cwGrid');
@@ -925,7 +1021,7 @@
           cell.className = 'cw-cell';
           if ((cwDir==='across' && r===cwSel.r) || (cwDir==='down' && c===cwSel.c)) cell.classList.add('active-word');
           if (r===cwSel.r && c===cwSel.c) cell.classList.add('selected');
-          if (cwNudge && cwEntries[i] && cwEntries[i] !== CW_PUZZLE.grid[r][c]) cell.classList.add('nudge');
+          if (cwNudge && cwEntries[i] && cwEntries[i] !== puz.grid[r][c]) cell.classList.add('nudge');
           cell.textContent = cwEntries[i];
           cell.onclick = () => { if (cwSel.r===r && cwSel.c===c) toggleCwDir(); else { cwSel={r,c}; renderCw(); } };
           g.appendChild(cell);
@@ -940,21 +1036,24 @@
         else if (cwDir==='down' && cwSel.r<4) cwSel.r++;
       }
       renderCw();
-      const won = cwEntries.join('') === CW_PUZZLE.grid.join('');
+      const won = cwEntries.join('') === CW_BANK[cwIdx].grid.join('');
       document.getElementById('cwBanner').classList.toggle('hidden', !won);
+      document.getElementById('cwEndActions').classList.toggle('hidden', !won);
       if (won) markDone('crossword');
     }
     function cwHint() {
-      cwEntries[cwSel.r*5 + cwSel.c] = CW_PUZZLE.grid[cwSel.r][cwSel.c];
+      const puz = CW_BANK[cwIdx];
+      cwEntries[cwSel.r*5 + cwSel.c] = puz.grid[cwSel.r][cwSel.c];
       renderCw();
-      if (cwEntries.join('') === CW_PUZZLE.grid.join('')) {
+      if (cwEntries.join('') === puz.grid.join('')) {
         document.getElementById('cwBanner').classList.remove('hidden');
+        document.getElementById('cwEndActions').classList.remove('hidden');
         markDone('crossword');
       }
     }
     function cwCheck() { cwNudge = true; renderCw(); }
 
-    /* Register Service Worker for Offline PWA */
+    /* Register Service Worker */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
