@@ -350,6 +350,24 @@
     .odd-card.correct { background: var(--success-bg); border-color: #22C55E; color: var(--success-text); }
     .odd-card.nudge { background: var(--nudge-bg); border-color: var(--nudge-border); color: var(--nudge-text); }
 
+    
+    .odd-card.visual {
+      font-size: 3.1rem;
+      padding: 22px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .odd-card.visual .vis-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .odd-card.visual.correct .vis-label { color: var(--success-text); }
+    .odd-card.visual.nudge .vis-label { color: var(--nudge-text); }
+
     /* Pattern Sequence */
     .pattern-grid {
       display: grid;
@@ -521,6 +539,7 @@
         <div class="segmented">
           <button id="oddEasyBtn" class="active" onclick="setOddDiff('easy')">Easy (4)</button>
           <button id="oddHardBtn" onclick="setOddDiff('hard')">Challenging (6)</button>
+          <button id="oddVisualBtn" onclick="setOddDiff('visual')">Visual</button>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="openOddGame()">Shuffle Set</button>
@@ -530,7 +549,7 @@
       <div style="text-align:center; font-weight:700; color:var(--text-muted); margin-bottom:6px;" id="oddProgress">Round 1 of 4</div>
       <div id="oddBanner" class="banner hidden"></div>
       <div id="oddNudge" class="nudge-banner hidden"></div>
-      <h3 style="text-align:center; margin: 10px 0 4px; font-size:1.3rem;">Which word does not belong?</h3>
+      <h3 id="oddPrompt" style="text-align:center; margin: 10px 0 4px; font-size:1.3rem;">Which word does not belong?</h3>
       <div class="odd-grid" id="oddGrid"></div>
       <div class="action-footer">
         <button id="oddNextBtn" class="btn btn-primary hidden" onclick="nextOddRound()">Next Round →</button>
@@ -550,7 +569,7 @@
       </div>
       <div id="patBanner" class="banner hidden"></div>
       <div id="patNudge" class="nudge-banner hidden"></div>
-      <p style="text-align:center; color:var(--text-muted); font-weight:600;" id="patStatus">Tap Start to watch the gentle pattern.</p>
+      <p style="text-align:center; color:var(--text-muted); font-weight:600;" id="patStatus">Tap Start to watch the pattern.</p>
       <div class="pattern-grid" id="patternGrid">
         <button class="pad" style="background:#0F766E;" onclick="tapPad(0)">1</button>
         <button class="pad" style="background:#2563EB;" onclick="tapPad(1)">2</button>
@@ -567,8 +586,8 @@
     <section id="sudokuView" class="hidden">
       <div class="controls-row">
         <div class="segmented">
-          <button id="s4Btn" class="active" onclick="setSudokuSize(4)">4×4 Gentle</button>
-          <button id="s9Btn" class="active" onclick="setSudokuSize(9)">9×9 Classic</button>
+          <button id="s4Btn" class="active" onclick="setSudokuSize(4)">4×4 Easy</button>
+          <button id="s9Btn" onclick="setSudokuSize(9)">9×9 Classic</button>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn" onclick="shuffleSudoku()">Shuffle</button>
@@ -613,7 +632,7 @@
     const GAME_REGISTRY = [
       { id: 'odd', title: 'Odd One Out', subtitle: 'Spot the word that does not belong', category: 'Thinking', icon: '🧩', open: openOddGame },
       { id: 'pattern', title: 'Pattern Sequence', subtitle: 'Calm visual & number memory', category: 'Memory', icon: '🎨', open: openPatternGame },
-      { id: 'sudoku', title: 'Gentle Sudoku', subtitle: '4×4 Quick or 9×9 Classic logic', category: 'Logic', icon: '🔢', open: openSudoku },
+      { id: 'sudoku', title: 'Sudoku', subtitle: '4×4 Quick or 9×9 Classic logic', category: 'Logic', icon: '🔢', open: openSudoku },
       { id: 'crossword', title: 'Mini Crossword', subtitle: 'Short 5×5 daily word recall', category: 'Words', icon: '✏️', open: openCrossword }
     ];
 
@@ -781,14 +800,45 @@
       { category: ["January", "March", "October", "June", "April"], odd: "Bicycle", reason: "Bicycle is a vehicle, while the others are months." },
       { category: ["Kitchen", "Bedroom", "Garage", "Attic", "Den"], odd: "Hat", reason: "Hat is clothing, while the others are parts of a home." }
     ];
+    const ODD_VISUAL_POOL = [
+      {
+        items: [{ icon: "🍎", label: "Apple" }, { icon: "🍌", label: "Banana" }, { icon: "🍊", label: "Orange" }, { icon: "🍇", label: "Grapes" }, { icon: "🍓", label: "Strawberry" }],
+        odd: { icon: "🪑", label: "Chair" },
+        reason: "The chair is furniture, while the others are fruits."
+      },
+      {
+        items: [{ icon: "🚗", label: "Car" }, { icon: "🚌", label: "Bus" }, { icon: "🚲", label: "Bicycle" }, { icon: "✈️", label: "Airplane" }, { icon: "🚂", label: "Train" }],
+        odd: { icon: "🌷", label: "Tulip" },
+        reason: "The tulip is a flower, while the others are vehicles."
+      },
+      {
+        items: [{ icon: "🐶", label: "Dog" }, { icon: "🐱", label: "Cat" }, { icon: "🐰", label: "Rabbit" }, { icon: "🐦", label: "Bird" }, { icon: "🐢", label: "Turtle" }],
+        odd: { icon: "⏰", label: "Clock" },
+        reason: "The clock is an object, while the others are animals."
+      },
+      {
+        items: [{ icon: "☕", label: "Coffee" }, { icon: "🍵", label: "Tea" }, { icon: "🧃", label: "Juice" }, { icon: "🥛", label: "Milk" }, { icon: "🥤", label: "Drink" }],
+        odd: { icon: "👟", label: "Shoe" },
+        reason: "The shoe is footwear, while the others are drinks."
+      },
+      {
+        items: [{ icon: "☀️", label: "Sun" }, { icon: "🌧️", label: "Rain" }, { icon: "⛅", label: "Cloud" }, { icon: "❄️", label: "Snow" }, { icon: "🌈", label: "Rainbow" }],
+        odd: { icon: "📚", label: "Books" },
+        reason: "Books are for reading, while the others are weather."
+      },
+      {
+        items: [{ icon: "🎸", label: "Guitar" }, { icon: "🎹", label: "Piano" }, { icon: "🥁", label: "Drum" }, { icon: "🎺", label: "Trumpet" }, { icon: "🎻", label: "Violin" }],
+        odd: { icon: "🔨", label: "Hammer" },
+        reason: "The hammer is a tool, while the others are musical instruments."
+      }
+    ];
+
     let oddDiff = 'easy';
     let oddSet = [];
     let oddIdx = 0;
 
     function setOddDiff(diff) {
       oddDiff = diff;
-      document.getElementById('oddEasyBtn').classList.toggle('active', diff === 'easy');
-      document.getElementById('oddHardBtn').classList.toggle('active', diff === 'hard');
       openOddGame();
     }
 
@@ -796,13 +846,25 @@
       openView('oddView', 'Odd One Out');
       document.getElementById('oddEasyBtn').classList.toggle('active', oddDiff === 'easy');
       document.getElementById('oddHardBtn').classList.toggle('active', oddDiff === 'hard');
-      const neededCats = oddDiff === 'easy' ? 3 : 5;
+      document.getElementById('oddVisualBtn').classList.toggle('active', oddDiff === 'visual');
 
-      oddSet = shuffleArray(ODD_POOL).slice(0, 4).map(item => {
-        const chosen = shuffleArray(item.category).slice(0, neededCats);
-        const words = shuffleArray([...chosen, item.odd]);
-        return { words, answer: words.indexOf(item.odd), reason: item.reason };
-      });
+      const promptEl = document.getElementById('oddPrompt');
+      if (oddDiff === 'visual') {
+        promptEl.textContent = 'Which picture does not belong?';
+        oddSet = shuffleArray(ODD_VISUAL_POOL).slice(0, 4).map(item => {
+          const chosen = shuffleArray(item.items).slice(0, 5);
+          const cards = shuffleArray([...chosen, item.odd]);
+          return { cards, answer: cards.findIndex(c => c.icon === item.odd.icon), reason: item.reason, isVisual: true };
+        });
+      } else {
+        promptEl.textContent = 'Which word does not belong?';
+        const neededCats = oddDiff === 'easy' ? 3 : 5;
+        oddSet = shuffleArray(ODD_POOL).slice(0, 4).map(item => {
+          const chosen = shuffleArray(item.category).slice(0, neededCats);
+          const words = shuffleArray([...chosen, item.odd]);
+          return { words, answer: words.indexOf(item.odd), reason: item.reason, isVisual: false };
+        });
+      }
       oddIdx = 0;
       renderOddRound();
     }
@@ -817,10 +879,15 @@
 
       const grid = document.getElementById('oddGrid');
       grid.innerHTML = '';
-      r.words.forEach((w, i) => {
+      const list = r.isVisual ? r.cards : r.words;
+      list.forEach((w, i) => {
         const b = document.createElement('button');
-        b.className = 'odd-card';
-        b.textContent = w;
+        b.className = 'odd-card' + (r.isVisual ? ' visual' : '');
+        if (r.isVisual) {
+          b.innerHTML = `<span>${w.icon}</span><span class="vis-label">${w.label}</span>`;
+        } else {
+          b.textContent = w;
+        }
         b.onclick = () => {
           if (i === r.answer) {
             b.classList.add('correct');
@@ -953,7 +1020,7 @@
     };
     let sSize = 4, sIdx = 0, sGiven = [], sBoard = [], sSol = "", sSel = null;
 
-    function openSudoku() { openView('sudokuView', 'Gentle Sudoku'); loadSudoku(sSize, sIdx); }
+    function openSudoku() { openView('sudokuView', 'Sudoku'); loadSudoku(sSize, sIdx); }
     function setSudokuSize(sz) { sSize = sz; sIdx = 0; loadSudoku(sz, 0); }
     function shuffleSudoku() {
       const bank = SUDOKU_BANK[sSize];
