@@ -321,6 +321,116 @@
       font-weight: 600;
     }
 
+    
+    /* Category Sort */
+    .bucket-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .bucket-btn {
+      background: var(--surface);
+      border: 2.5px dashed var(--primary);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .bucket-btn h4 { margin: 0 0 8px; color: var(--primary-dark); font-size: 1.05rem; }
+    .bucket-items { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 30px; }
+    .sorted-pill {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .sort-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+    .sort-chip {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .sort-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Word Scramble */
+    .scramble-answer {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 16px 0;
+      min-height: 54px;
+    }
+    .scramble-slot {
+      width: 48px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px dashed var(--primary);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+    }
+    .scramble-slot.filled { border-style: solid; background: var(--primary-soft); }
+    .scramble-tiles { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+    .scramble-tile {
+      width: 52px;
+      height: 56px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .scramble-tile.used { opacity: 0.28; pointer-events: none; }
+
+    /* What's Missing */
+    .missing-tray {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 16px auto;
+    }
+    .missing-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 2.4rem;
+      box-shadow: var(--shadow);
+    }
+    .missing-item span.lbl { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+
+    /* Phrase / Trivia Question Box */
+    .prompt-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.4;
+      box-shadow: var(--shadow);
+      margin: 14px 0 18px;
+      color: var(--text);
+    }
+
     /* Shared Game UI */
     .controls-row {
       display: flex;
@@ -660,6 +770,7 @@
         <button class="chip" onclick="setFilter('Memory', this)">Memory</button>
         <button class="chip" onclick="setFilter('Logic', this)">Logic</button>
         <button class="chip" onclick="setFilter('Words', this)">Words</button>
+        <button class="chip" onclick="setFilter('Trivia', this)">Trivia</button>
       </div>
 
       <div class="game-list" id="gameList"></div>
@@ -813,6 +924,123 @@
         <button class="btn" onclick="showHome()">← Back to Home</button>
       </div>
     </section>
+
+    <!-- QUICK MATH -->
+    <section id="mathView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="mathProgress">Round 1 of 5</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="openMathGame()">Shuffle Set</button>
+          <button class="btn btn-soft" onclick="mathHint()">Hint</button>
+        </div>
+      </div>
+      <div id="mathBanner" class="banner hidden"></div>
+      <div id="mathNudge" class="nudge-banner hidden"></div>
+      <div class="prompt-box" id="mathQuestion">8 + 7 = ?</div>
+      <div class="odd-grid" id="mathOptions"></div>
+      <div class="action-footer">
+        <button id="mathNextBtn" class="btn btn-primary hidden" onclick="nextMathRound()">Next Round →</button>
+        <button id="mathReplayBtn" class="btn btn-primary hidden" onclick="openMathGame()">Play Again (New Shuffle)</button>
+        <button id="mathHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- DAILY TRIVIA -->
+    <section id="triviaView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="triviaProgress">Question 1 of 5</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="openTriviaGame()">Shuffle Set</button>
+          <button class="btn btn-soft" onclick="triviaHint()">Hint</button>
+        </div>
+      </div>
+      <div id="triviaBanner" class="banner hidden"></div>
+      <div id="triviaNudge" class="nudge-banner hidden"></div>
+      <div class="prompt-box" id="triviaQuestion">Loading question...</div>
+      <div class="odd-grid" id="triviaOptions"></div>
+      <div class="action-footer">
+        <button id="triviaNextBtn" class="btn btn-primary hidden" onclick="nextTriviaRound()">Next Question →</button>
+        <button id="triviaReplayBtn" class="btn btn-primary hidden" onclick="openTriviaGame()">Play Again (New Shuffle)</button>
+        <button id="triviaHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- WHAT'S MISSING? -->
+    <section id="missingView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="missingStatus">Study the items below</span>
+        <button class="btn" onclick="openMissingGame()">New Shuffle</button>
+      </div>
+      <div id="missingBanner" class="banner hidden"></div>
+      <div id="missingNudge" class="nudge-banner hidden"></div>
+      <div class="missing-tray" id="missingTray"></div>
+      <div style="text-align:center; margin:12px 0;">
+        <button id="missingHideBtn" class="btn btn-primary" onclick="hideMissingItem()">I'm Ready — Hide One!</button>
+      </div>
+      <div class="odd-grid hidden" id="missingChoices"></div>
+      <div class="action-footer hidden" id="missingEndActions">
+        <button class="btn btn-primary" onclick="openMissingGame()">Play Again (New Shuffle)</button>
+        <button class="btn" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- WORD SCRAMBLE -->
+    <section id="scrambleView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="scrambleProgress">Round 1 of 4</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="openScrambleGame()">Shuffle Set</button>
+          <button class="btn btn-soft" onclick="scrambleHint()">Hint</button>
+        </div>
+      </div>
+      <div id="scrambleBanner" class="banner hidden"></div>
+      <div id="scrambleNudge" class="nudge-banner hidden"></div>
+      <div class="prompt-box" id="scrambleClue">Clue</div>
+      <div class="scramble-answer" id="scrambleAnswer"></div>
+      <div class="scramble-tiles" id="scrambleTiles"></div>
+      <div class="action-footer">
+        <button id="scrambleClearBtn" class="btn" onclick="clearScramble()">Clear</button>
+        <button id="scrambleNextBtn" class="btn btn-primary hidden" onclick="nextScrambleRound()">Next Word →</button>
+        <button id="scrambleReplayBtn" class="btn btn-primary hidden" onclick="openScrambleGame()">Play Again</button>
+        <button id="scrambleHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- FINISH THE PHRASE -->
+    <section id="phraseView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="phraseProgress">Round 1 of 5</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="openPhraseGame()">Shuffle Set</button>
+          <button class="btn btn-soft" onclick="phraseHint()">Hint</button>
+        </div>
+      </div>
+      <div id="phraseBanner" class="banner hidden"></div>
+      <div id="phraseNudge" class="nudge-banner hidden"></div>
+      <div class="prompt-box" id="phraseText">Phrase</div>
+      <div class="odd-grid" id="phraseOptions"></div>
+      <div class="action-footer">
+        <button id="phraseNextBtn" class="btn btn-primary hidden" onclick="nextPhraseRound()">Next Phrase →</button>
+        <button id="phraseReplayBtn" class="btn btn-primary hidden" onclick="openPhraseGame()">Play Again (New Shuffle)</button>
+        <button id="phraseHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- CATEGORY SORT -->
+    <section id="sortView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="sortStatus">Tap an item, then tap its group</span>
+        <button class="btn" onclick="openSortGame()">Shuffle Set</button>
+      </div>
+      <div id="sortBanner" class="banner hidden">🎉 Great sorting! Every item is in the right group.</div>
+      <div id="sortNudge" class="nudge-banner hidden"></div>
+      <div class="sort-pool" id="sortPool"></div>
+      <div class="bucket-row" id="sortBuckets"></div>
+      <div class="action-footer hidden" id="sortEndActions">
+        <button class="btn btn-primary" onclick="openSortGame()">Play Again (New Set)</button>
+        <button class="btn" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -826,7 +1054,13 @@
       { id: 'odd', title: 'Odd One Out', subtitle: 'Spot the word or picture that differs', category: 'Thinking', icon: '🧩', open: openOddGame },
       { id: 'pattern', title: 'Pattern Sequence', subtitle: 'Visual & number memory recall', category: 'Memory', icon: '🎨', open: openPatternGame },
       { id: 'sudoku', title: 'Sudoku', subtitle: '4×4 Easy or 9×9 Classic logic', category: 'Logic', icon: '🔢', open: openSudoku },
-      { id: 'crossword', title: 'Mini Crossword', subtitle: 'Short 5×5 daily word recall', category: 'Words', icon: '✏️', open: openCrossword }
+      { id: 'crossword', title: 'Mini Crossword', subtitle: 'Short 5×5 daily word recall', category: 'Words', icon: '✏️', open: openCrossword },
+      { id: 'math', title: 'Quick Math', subtitle: 'Relaxed everyday arithmetic & coins', category: 'Logic', icon: '➕', open: openMathGame },
+      { id: 'trivia', title: 'Daily Trivia', subtitle: 'Light questions on nature, music & more', category: 'Trivia', icon: '💡', open: openTriviaGame },
+      { id: 'missing', title: "What's Missing?", subtitle: 'Spot which object disappeared', category: 'Memory', icon: '👀', open: openMissingGame },
+      { id: 'scramble', title: 'Word Scramble', subtitle: 'Unscramble letter tiles with a clue', category: 'Words', icon: '🔤', open: openScrambleGame },
+      { id: 'phrase', title: 'Finish the Phrase', subtitle: 'Complete familiar everyday sayings', category: 'Words', icon: '💬', open: openPhraseGame },
+      { id: 'sort', title: 'Category Sort', subtitle: 'Group mixed items into two buckets', category: 'Thinking', icon: '🗂️', open: openSortGame }
     ];
 
     function shuffleArray(arr) {
@@ -1572,6 +1806,437 @@
       }
     }
     function cwCheck() { cwNudge = true; renderCw(); }
+
+    
+    /* ================= 8. QUICK MATH ================= */
+    const MATH_POOL = [
+      { q: '8 + 7 = ?', opts: ['13','14','15','16'], ans: '15', hint: '8 + 2 = 10, then add 5 more.' },
+      { q: '20 − 6 = ?', opts: ['12','13','14','15'], ans: '14', hint: 'Count back 6 from 20.' },
+      { q: '2 quarters + 1 dime = ?', opts: ['55¢','60¢','65¢','70¢'], ans: '60¢', hint: '50¢ + 10¢.' },
+      { q: '9 + 9 = ?', opts: ['16','17','18','19'], ans: '18', hint: 'One less than 9 + 10.' },
+      { q: '15 − 8 = ?', opts: ['6','7','8','9'], ans: '7', hint: '8 + 7 = 15.' },
+      { q: '3 × 4 = ?', opts: ['9','11','12','14'], ans: '12', hint: '4 + 4 + 4.' },
+      { q: '1 dollar − 25¢ = ?', opts: ['65¢','70¢','75¢','80¢'], ans: '75¢', hint: 'Four quarters make a dollar; take one away.' },
+      { q: '12 + 13 = ?', opts: ['23','24','25','26'], ans: '25', hint: '10+10 is 20, plus 2+3.' }
+    ];
+    let mathSet = [], mathIdx = 0;
+
+    function openMathGame() {
+      openView('mathView', 'Quick Math', 'math');
+      mathSet = shuffleArray(MATH_POOL).slice(0, 5);
+      mathIdx = 0;
+      renderMathRound();
+    }
+    function renderMathRound() {
+      const r = mathSet[mathIdx];
+      document.getElementById('mathProgress').textContent = `Round ${mathIdx+1} of ${mathSet.length}`;
+      document.getElementById('mathQuestion').textContent = r.q;
+      document.getElementById('mathBanner').classList.add('hidden');
+      document.getElementById('mathNudge').classList.add('hidden');
+      document.getElementById('mathNextBtn').classList.add('hidden');
+      document.getElementById('mathReplayBtn').classList.add('hidden');
+      document.getElementById('mathHomeBtn').classList.add('hidden');
+      const opts = document.getElementById('mathOptions');
+      opts.innerHTML = '';
+      shuffleArray(r.opts).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'odd-card';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (opt === r.ans) {
+            b.classList.add('correct');
+            document.getElementById('mathNudge').classList.add('hidden');
+            const ban = document.getElementById('mathBanner');
+            if (mathIdx < mathSet.length - 1) {
+              ban.textContent = `✓ Spot on! ${r.ans}`;
+              ban.classList.remove('hidden');
+              document.getElementById('mathNextBtn').classList.remove('hidden');
+            } else {
+              markDone('math');
+              ban.textContent = '🎉 You finished all 5 math rounds!';
+              ban.classList.remove('hidden');
+              document.getElementById('mathReplayBtn').classList.remove('hidden');
+              document.getElementById('mathHomeBtn').classList.remove('hidden');
+            }
+          } else {
+            b.classList.add('nudge');
+            const n = document.getElementById('mathNudge');
+            n.textContent = `Close! Hint: ${r.hint}`;
+            n.classList.remove('hidden');
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+    function mathHint() {
+      const n = document.getElementById('mathNudge');
+      n.textContent = `Hint: ${mathSet[mathIdx].hint}`;
+      n.classList.remove('hidden');
+    }
+    function nextMathRound() { mathIdx++; renderMathRound(); }
+
+    /* ================= 9. DAILY TRIVIA ================= */
+    const TRIVIA_POOL = [
+      { q: 'Which planet is known as the Red Planet?', opts: ['Venus','Mars','Jupiter','Saturn'], ans: 'Mars', hint: 'Named after the Roman god of war.' },
+      { q: 'How many strings does a standard guitar have?', opts: ['4','5','6','8'], ans: '6', hint: 'Two more than a violin.' },
+      { q: 'Which season comes right after winter?', opts: ['Summer','Fall','Spring','Autumn'], ans: 'Spring', hint: 'When flowers begin to bloom.' },
+      { q: 'What is the largest ocean on Earth?', opts: ['Atlantic','Indian','Arctic','Pacific'], ans: 'Pacific', hint: 'It borders the U.S. West Coast.' },
+      { q: 'Which bird is famous for being a symbol of peace?', opts: ['Eagle','Dove','Owl','Hawk'], ans: 'Dove', hint: 'Usually shown in white.' },
+      { q: 'How many days are in a standard leap year?', opts: ['364','365','366','367'], ans: '366', hint: 'One extra day in February.' },
+      { q: 'Which color do you get when you mix blue and yellow?', opts: ['Purple','Orange','Green','Brown'], ans: 'Green', hint: 'The color of grass.' },
+      { q: 'In which city is the Eiffel Tower located?', opts: ['London','Rome','Paris','Berlin'], ans: 'Paris', hint: 'The capital of France.' }
+    ];
+    let triviaSet = [], triviaIdx = 0;
+
+    function openTriviaGame() {
+      openView('triviaView', 'Daily Trivia', 'trivia');
+      triviaSet = shuffleArray(TRIVIA_POOL).slice(0, 5);
+      triviaIdx = 0;
+      renderTriviaRound();
+    }
+    function renderTriviaRound() {
+      const r = triviaSet[triviaIdx];
+      document.getElementById('triviaProgress').textContent = `Question ${triviaIdx+1} of ${triviaSet.length}`;
+      document.getElementById('triviaQuestion').textContent = r.q;
+      document.getElementById('triviaBanner').classList.add('hidden');
+      document.getElementById('triviaNudge').classList.add('hidden');
+      document.getElementById('triviaNextBtn').classList.add('hidden');
+      document.getElementById('triviaReplayBtn').classList.add('hidden');
+      document.getElementById('triviaHomeBtn').classList.add('hidden');
+      const opts = document.getElementById('triviaOptions');
+      opts.innerHTML = '';
+      shuffleArray(r.opts).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'odd-card';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (opt === r.ans) {
+            b.classList.add('correct');
+            document.getElementById('triviaNudge').classList.add('hidden');
+            const ban = document.getElementById('triviaBanner');
+            if (triviaIdx < triviaSet.length - 1) {
+              ban.textContent = `✓ Correct! ${r.ans}`;
+              ban.classList.remove('hidden');
+              document.getElementById('triviaNextBtn').classList.remove('hidden');
+            } else {
+              markDone('trivia');
+              ban.textContent = '🎉 Great job finishing Daily Trivia!';
+              ban.classList.remove('hidden');
+              document.getElementById('triviaReplayBtn').classList.remove('hidden');
+              document.getElementById('triviaHomeBtn').classList.remove('hidden');
+            }
+          } else {
+            b.classList.add('nudge');
+            const n = document.getElementById('triviaNudge');
+            n.textContent = `Good try! Hint: ${r.hint}`;
+            n.classList.remove('hidden');
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+    function triviaHint() {
+      const n = document.getElementById('triviaNudge');
+      n.textContent = `Hint: ${triviaSet[triviaIdx].hint}`;
+      n.classList.remove('hidden');
+    }
+    function nextTriviaRound() { triviaIdx++; renderTriviaRound(); }
+
+    /* ================= 10. WHAT'S MISSING? ================= */
+    const MISSING_ITEMS = [
+      {icon:'🔑',label:'Key'}, {icon:'☕',label:'Cup'}, {icon:'⌚',label:'Watch'},
+      {icon:'🍎',label:'Apple'}, {icon:'📚',label:'Books'}, {icon:'☂️',label:'Umbrella'},
+      {icon:'🕶️',label:'Glasses'}, {icon:'🔔',label:'Bell'}, {icon:'🪴',label:'Plant'}
+    ];
+    let missChosen = [], missTarget = null;
+
+    function openMissingGame() {
+      openView('missingView', "What's Missing?", 'missing');
+      missChosen = shuffleArray(MISSING_ITEMS).slice(0, 6);
+      missTarget = missChosen[Math.floor(Math.random() * missChosen.length)];
+      document.getElementById('missingStatus').textContent = 'Study these 6 items, then tap Ready';
+      document.getElementById('missingBanner').classList.add('hidden');
+      document.getElementById('missingNudge').classList.add('hidden');
+      document.getElementById('missingHideBtn').classList.remove('hidden');
+      document.getElementById('missingChoices').classList.add('hidden');
+      document.getElementById('missingEndActions').classList.add('hidden');
+
+      const tray = document.getElementById('missingTray');
+      tray.innerHTML = '';
+      missChosen.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'missing-item';
+        d.innerHTML = `<span>${item.icon}</span><span class="lbl">${item.label}</span>`;
+        tray.appendChild(d);
+      });
+    }
+    function hideMissingItem() {
+      document.getElementById('missingHideBtn').classList.add('hidden');
+      document.getElementById('missingStatus').textContent = 'Which item is missing?';
+      const tray = document.getElementById('missingTray');
+      tray.innerHTML = '';
+      shuffleArray(missChosen.filter(x => x.label !== missTarget.label)).forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'missing-item';
+        d.innerHTML = `<span>${item.icon}</span><span class="lbl">${item.label}</span>`;
+        tray.appendChild(d);
+      });
+
+      const choices = document.getElementById('missingChoices');
+      choices.classList.remove('hidden');
+      choices.innerHTML = '';
+      const distractors = shuffleArray(MISSING_ITEMS.filter(x => !missChosen.includes(x))).slice(0, 3);
+      shuffleArray([missTarget, ...distractors]).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'odd-card visual';
+        b.innerHTML = `<span>${opt.icon}</span><span class="vis-label">${opt.label}</span>`;
+        b.onclick = () => {
+          if (opt.label === missTarget.label) {
+            b.classList.add('correct');
+            document.getElementById('missingNudge').classList.add('hidden');
+            const ban = document.getElementById('missingBanner');
+            ban.textContent = `🎉 You spotted it! The ${missTarget.label.toLowerCase()} was missing.`;
+            ban.classList.remove('hidden');
+            document.getElementById('missingEndActions').classList.remove('hidden');
+            markDone('missing');
+          } else {
+            b.classList.add('nudge');
+            const n = document.getElementById('missingNudge');
+            n.textContent = 'Not that one — look closely at what was on the tray before.';
+            n.classList.remove('hidden');
+          }
+        };
+        choices.appendChild(b);
+      });
+    }
+
+    /* ================= 11. WORD SCRAMBLE ================= */
+    const SCRAMBLE_POOL = [
+      { word: 'PEAR', clue: 'A sweet, bell-shaped fruit' },
+      { word: 'CHAIR', clue: 'Something you sit on at a table' },
+      { word: 'CLOCK', clue: 'Tells you the time of day' },
+      { word: 'BREAD', clue: 'Baked loaf for sandwiches' },
+      { word: 'CLOUD', clue: 'White and fluffy in the sky' },
+      { word: 'PLANT', clue: 'Grows in a garden or pot' }
+    ];
+    let scrSet = [], scrIdx = 0, scrLetters = [], scrPicked = [];
+
+    function openScrambleGame() {
+      openView('scrambleView', 'Word Scramble', 'scramble');
+      scrSet = shuffleArray(SCRAMBLE_POOL).slice(0, 4);
+      scrIdx = 0;
+      loadScrambleRound();
+    }
+    function loadScrambleRound() {
+      const item = scrSet[scrIdx];
+      scrLetters = shuffleArray(item.word.split(''));
+      if (scrLetters.join('') === item.word) scrLetters.reverse();
+      scrPicked = [];
+      document.getElementById('scrambleProgress').textContent = `Round ${scrIdx+1} of ${scrSet.length}`;
+      document.getElementById('scrambleClue').textContent = `Clue: ${item.clue}`;
+      document.getElementById('scrambleBanner').classList.add('hidden');
+      document.getElementById('scrambleNudge').classList.add('hidden');
+      document.getElementById('scrambleNextBtn').classList.add('hidden');
+      document.getElementById('scrambleReplayBtn').classList.add('hidden');
+      document.getElementById('scrambleHomeBtn').classList.add('hidden');
+      document.getElementById('scrambleClearBtn').classList.remove('hidden');
+      renderScramble();
+    }
+    function renderScramble() {
+      const item = scrSet[scrIdx];
+      const ansDiv = document.getElementById('scrambleAnswer');
+      ansDiv.innerHTML = '';
+      for (let i = 0; i < item.word.length; i++) {
+        const slot = document.createElement('button');
+        const p = scrPicked[i];
+        slot.className = 'scramble-slot' + (p ? ' filled' : '');
+        slot.textContent = p ? p.ch : '';
+        slot.onclick = () => {
+          if (p) { scrPicked.splice(i, 1); renderScramble(); }
+        };
+        ansDiv.appendChild(slot);
+      }
+
+      const tilesDiv = document.getElementById('scrambleTiles');
+      tilesDiv.innerHTML = '';
+      const usedIdx = new Set(scrPicked.map(p => p.idx));
+      scrLetters.forEach((ch, idx) => {
+        const t = document.createElement('button');
+        t.className = 'scramble-tile' + (usedIdx.has(idx) ? ' used' : '');
+        t.textContent = ch;
+        t.onclick = () => {
+          if (scrPicked.length < item.word.length) {
+            scrPicked.push({ ch, idx });
+            renderScramble();
+            checkScramble();
+          }
+        };
+        tilesDiv.appendChild(t);
+      });
+    }
+    function checkScramble() {
+      const item = scrSet[scrIdx];
+      if (scrPicked.length < item.word.length) return;
+      const guess = scrPicked.map(p => p.ch).join('');
+      if (guess === item.word) {
+        document.getElementById('scrambleNudge').classList.add('hidden');
+        document.getElementById('scrambleClearBtn').classList.add('hidden');
+        const ban = document.getElementById('scrambleBanner');
+        if (scrIdx < scrSet.length - 1) {
+          ban.textContent = `✓ Great job! The word is ${item.word}.`;
+          ban.classList.remove('hidden');
+          document.getElementById('scrambleNextBtn').classList.remove('hidden');
+        } else {
+          markDone('scramble');
+          ban.textContent = `🎉 You unscrambled every word!`;
+          ban.classList.remove('hidden');
+          document.getElementById('scrambleReplayBtn').classList.remove('hidden');
+          document.getElementById('scrambleHomeBtn').classList.remove('hidden');
+        }
+      } else {
+        const n = document.getElementById('scrambleNudge');
+        n.textContent = 'Almost! Tap a letter above to rearrange or tap Clear.';
+        n.classList.remove('hidden');
+      }
+    }
+    function clearScramble() { scrPicked = []; document.getElementById('scrambleNudge').classList.add('hidden'); renderScramble(); }
+    function scrambleHint() {
+      const n = document.getElementById('scrambleNudge');
+      n.textContent = `Hint: It starts with "${scrSet[scrIdx].word[0]}"`;
+      n.classList.remove('hidden');
+    }
+    function nextScrambleRound() { scrIdx++; loadScrambleRound(); }
+
+    /* ================= 12. FINISH THE PHRASE ================= */
+    const PHRASE_POOL = [
+      { text: 'A penny for your ____', opts: ['thoughts','shoes','lunch','pocket'], ans: 'thoughts', hint: 'What you are thinking.' },
+      { text: 'Better late than ____', opts: ['early','never','slow','lost'], ans: 'never', hint: 'Showing up eventually.' },
+      { text: 'Actions speak louder than ____', opts: ['music','drums','words','bells'], ans: 'words', hint: 'What you say.' },
+      { text: 'Every cloud has a silver ____', opts: ['edge','lining','rain','shadow'], ans: 'lining', hint: 'The inside of a coat.' },
+      { text: 'The early bird catches the ____', opts: ['wind','worm','sun','branch'], ans: 'worm', hint: 'A garden critter.' },
+      { text: 'Piece of ____', opts: ['cake','wood','paper','gold'], ans: 'cake', hint: 'A birthday dessert.' }
+    ];
+    let phraseSet = [], phraseIdx = 0;
+
+    function openPhraseGame() {
+      openView('phraseView', 'Finish the Phrase', 'phrase');
+      phraseSet = shuffleArray(PHRASE_POOL).slice(0, 5);
+      phraseIdx = 0;
+      renderPhraseRound();
+    }
+    function renderPhraseRound() {
+      const r = phraseSet[phraseIdx];
+      document.getElementById('phraseProgress').textContent = `Round ${phraseIdx+1} of ${phraseSet.length}`;
+      document.getElementById('phraseText').textContent = r.text;
+      document.getElementById('phraseBanner').classList.add('hidden');
+      document.getElementById('phraseNudge').classList.add('hidden');
+      document.getElementById('phraseNextBtn').classList.add('hidden');
+      document.getElementById('phraseReplayBtn').classList.add('hidden');
+      document.getElementById('phraseHomeBtn').classList.add('hidden');
+      const opts = document.getElementById('phraseOptions');
+      opts.innerHTML = '';
+      shuffleArray(r.opts).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'odd-card';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (opt === r.ans) {
+            b.classList.add('correct');
+            document.getElementById('phraseNudge').classList.add('hidden');
+            const ban = document.getElementById('phraseBanner');
+            if (phraseIdx < phraseSet.length - 1) {
+              ban.textContent = `✓ Yes! "${r.text.replace('____', r.ans)}"`;
+              ban.classList.remove('hidden');
+              document.getElementById('phraseNextBtn').classList.remove('hidden');
+            } else {
+              markDone('phrase');
+              ban.textContent = '🎉 Wonderful recall! All phrases complete.';
+              ban.classList.remove('hidden');
+              document.getElementById('phraseReplayBtn').classList.remove('hidden');
+              document.getElementById('phraseHomeBtn').classList.remove('hidden');
+            }
+          } else {
+            b.classList.add('nudge');
+            const n = document.getElementById('phraseNudge');
+            n.textContent = `Try another word — Hint: ${r.hint}`;
+            n.classList.remove('hidden');
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+    function phraseHint() {
+      const n = document.getElementById('phraseNudge');
+      n.textContent = `Hint: ${phraseSet[phraseIdx].hint}`;
+      n.classList.remove('hidden');
+    }
+    function nextPhraseRound() { phraseIdx++; renderPhraseRound(); }
+
+    /* ================= 13. CATEGORY SORT ================= */
+    const SORT_SETS = [
+      { aName: 'Tools', a: ['Hammer','Saw','Wrench'], bName: 'Fruit', b: ['Apple','Banana','Orange'] },
+      { aName: 'Kitchen', a: ['Spoon','Plate','Oven'], bName: 'Clothing', b: ['Shirt','Jacket','Hat'] },
+      { aName: 'Weather', a: ['Rain','Snow','Wind'], bName: 'Animals', b: ['Dog','Cat','Robin'] }
+    ];
+    let sortCur = null, sortPool = [], sortPicked = null, sortA = [], sortB = [];
+
+    function openSortGame() {
+      openView('sortView', 'Category Sort', 'sort');
+      sortCur = SORT_SETS[Math.floor(Math.random() * SORT_SETS.length)];
+      sortPool = shuffleArray([
+        ...sortCur.a.map(w => ({ w, cat: 'a' })),
+        ...sortCur.b.map(w => ({ w, cat: 'b' }))
+      ]);
+      sortPicked = null; sortA = []; sortB = [];
+      document.getElementById('sortBanner').classList.add('hidden');
+      document.getElementById('sortNudge').classList.add('hidden');
+      document.getElementById('sortEndActions').classList.add('hidden');
+      renderSort();
+    }
+    function renderSort() {
+      const poolDiv = document.getElementById('sortPool');
+      poolDiv.innerHTML = '';
+      sortPool.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.className = 'sort-chip' + (sortPicked === idx ? ' selected' : '');
+        b.textContent = item.w;
+        b.onclick = () => { sortPicked = idx; document.getElementById('sortNudge').classList.add('hidden'); renderSort(); };
+        poolDiv.appendChild(b);
+      });
+
+      const bDiv = document.getElementById('sortBuckets');
+      bDiv.innerHTML = '';
+      [
+        { key: 'a', name: sortCur.aName, items: sortA },
+        { key: 'b', name: sortCur.bName, items: sortB }
+      ].forEach(bk => {
+        const el = document.createElement('button');
+        el.className = 'bucket-btn';
+        el.onclick = () => dropIntoBucket(bk.key);
+        el.innerHTML = `<h4>${bk.name}</h4><div class="bucket-items">${bk.items.map(x => `<span class="sorted-pill">${x}</span>`).join('')}</div>`;
+        bDiv.appendChild(el);
+      });
+    }
+    function dropIntoBucket(key) {
+      if (sortPicked === null) return;
+      const item = sortPool[sortPicked];
+      if (item.cat === key) {
+        if (key === 'a') sortA.push(item.w); else sortB.push(item.w);
+        sortPool.splice(sortPicked, 1);
+        sortPicked = null;
+        document.getElementById('sortNudge').classList.add('hidden');
+        if (!sortPool.length) {
+          document.getElementById('sortBanner').classList.remove('hidden');
+          document.getElementById('sortEndActions').classList.remove('hidden');
+          markDone('sort');
+        }
+      } else {
+        const n = document.getElementById('sortNudge');
+        n.textContent = `"${item.w}" fits better in the other group!`;
+        n.classList.remove('hidden');
+      }
+      renderSort();
+    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
