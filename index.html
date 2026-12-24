@@ -928,12 +928,17 @@
     <!-- QUICK MATH -->
     <section id="mathView" class="hidden">
       <div class="controls-row">
-        <span style="font-weight:700; color:var(--text-muted);" id="mathProgress">Round 1 of 5</span>
+        <div class="segmented">
+          <button id="mathEasyBtn" class="active" onclick="setMathDiff('easy')">Easy</button>
+          <button id="mathMedBtn" onclick="setMathDiff('medium')">Medium</button>
+          <button id="mathHardBtn" onclick="setMathDiff('hard')">Challenging</button>
+        </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn" onclick="openMathGame()">Shuffle Set</button>
+          <button class="btn" onclick="openMathGame()">Shuffle</button>
           <button class="btn btn-soft" onclick="mathHint()">Hint</button>
         </div>
       </div>
+      <div style="text-align:center; font-weight:700; color:var(--text-muted); margin-bottom:6px;" id="mathProgress">Round 1 of 5</div>
       <div id="mathBanner" class="banner hidden"></div>
       <div id="mathNudge" class="nudge-banner hidden"></div>
       <div class="prompt-box" id="mathQuestion">8 + 7 = ?</div>
@@ -987,12 +992,16 @@
     <!-- WORD SCRAMBLE -->
     <section id="scrambleView" class="hidden">
       <div class="controls-row">
-        <span style="font-weight:700; color:var(--text-muted);" id="scrambleProgress">Round 1 of 4</span>
+        <div class="segmented">
+          <button id="scrEasyBtn" class="active" onclick="setScrambleDiff('easy')">Easy (4–5)</button>
+          <button id="scrHardBtn" onclick="setScrambleDiff('hard')">Challenging (6–7)</button>
+        </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn" onclick="openScrambleGame()">Shuffle Set</button>
+          <button class="btn" onclick="openScrambleGame()">Shuffle</button>
           <button class="btn btn-soft" onclick="scrambleHint()">Hint</button>
         </div>
       </div>
+      <div style="text-align:center; font-weight:700; color:var(--text-muted); margin-bottom:6px;" id="scrambleProgress">Round 1 of 4</div>
       <div id="scrambleBanner" class="banner hidden"></div>
       <div id="scrambleNudge" class="nudge-banner hidden"></div>
       <div class="prompt-box" id="scrambleClue">Clue</div>
@@ -1009,12 +1018,16 @@
     <!-- FINISH THE PHRASE -->
     <section id="phraseView" class="hidden">
       <div class="controls-row">
-        <span style="font-weight:700; color:var(--text-muted);" id="phraseProgress">Round 1 of 5</span>
+        <div class="segmented">
+          <button id="phrEasyBtn" class="active" onclick="setPhraseDiff('easy')">Classic</button>
+          <button id="phrHardBtn" onclick="setPhraseDiff('hard')">Challenging</button>
+        </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn" onclick="openPhraseGame()">Shuffle Set</button>
+          <button class="btn" onclick="openPhraseGame()">Shuffle</button>
           <button class="btn btn-soft" onclick="phraseHint()">Hint</button>
         </div>
       </div>
+      <div style="text-align:center; font-weight:700; color:var(--text-muted); margin-bottom:6px;" id="phraseProgress">Round 1 of 5</div>
       <div id="phraseBanner" class="banner hidden"></div>
       <div id="phraseNudge" class="nudge-banner hidden"></div>
       <div class="prompt-box" id="phraseText">Phrase</div>
@@ -1029,9 +1042,13 @@
     <!-- CATEGORY SORT -->
     <section id="sortView" class="hidden">
       <div class="controls-row">
-        <span style="font-weight:700; color:var(--text-muted);" id="sortStatus">Tap an item, then tap its group</span>
+        <div class="segmented">
+          <button id="sortEasyBtn" class="active" onclick="setSortDiff('easy')">Easy (6)</button>
+          <button id="sortHardBtn" onclick="setSortDiff('hard')">Challenging (10)</button>
+        </div>
         <button class="btn" onclick="openSortGame()">Shuffle Set</button>
       </div>
+      <div style="text-align:center; font-weight:700; color:var(--text-muted); margin-bottom:6px;" id="sortStatus">Tap an item, then tap its group</div>
       <div id="sortBanner" class="banner hidden">🎉 Great sorting! Every item is in the right group.</div>
       <div id="sortNudge" class="nudge-banner hidden"></div>
       <div class="sort-pool" id="sortPool"></div>
@@ -1259,7 +1276,7 @@
     }
 
     /* ================= 1. MATCHING PAIRS ================= */
-    const PAIR_ICONS = ['🍎','🌻','🐶','☕','🚗','🌙','🎸','⛵'];
+    const PAIR_ICONS = ['🍎','🌻','🐶','☕','🚗','🌙','🎸','⛵','🐱','🦋','🍕','🎈','🏡','⏰','🔑','🍓'];
     let pairsDiff = 'easy', pairCards = [], pairFlipped = [], pairMatched = 0, pairLock = false;
 
     function setPairsDiff(d) { pairsDiff = d; openPairsGame(); }
@@ -1318,7 +1335,12 @@
     const WS_THEMES = [
       { name: 'Garden', words: ['ROSE','TREE','LEAF','SEED','SOIL'] },
       { name: 'Kitchen', words: ['FORK','OVEN','BOWL','SINK','CUP'] },
-      { name: 'Weather', words: ['RAIN','WIND','SNOW','SUN','FOG'] }
+      { name: 'Weather', words: ['RAIN','WIND','SNOW','SUN','FOG'] },
+      { name: 'Beach', words: ['SAND','WAVE','SHELL','CRAB','SUN'] },
+      { name: 'Music', words: ['SONG','BEAT','DRUM','NOTE','TUNE'] },
+      { name: 'Home', words: ['DOOR','WALL','ROOF','LAMP','RUG'] },
+      { name: 'Fruit', words: ['PEAR','PLUM','LIME','FIG','KIWI'] },
+      { name: 'Animals', words: ['BEAR','DEER','WOLF','DUCK','FROG'] }
     ];
     let wsIdx = 0, wsGridData = [], wsPlaced = [], wsFound = new Set(), wsFirst = null;
 
@@ -1431,7 +1453,13 @@
       { seq: '10, 9, 8, 7, ?', options: ['5', '6', '8', '4'], ans: '6', hint: 'Count down by 1.' },
       { seq: '●  ■  ●  ■  ?', options: ['▲', '●', '■', '◆'], ans: '●', hint: 'It alternates circle, square.' },
       { seq: 'A, C, E, G, ?', options: ['H', 'I', 'J', 'K'], ans: 'I', hint: 'Skip one letter each time.' },
-      { seq: '100, 90, 80, 70, ?', options: ['50', '60', '65', '75'], ans: '60', hint: 'Count down by 10.' }
+      { seq: '100, 90, 80, 70, ?', options: ['50', '60', '65', '75'], ans: '60', hint: 'Count down by 10.' },
+      { seq: '3, 6, 9, 12, ?', options: ['14', '15', '16', '18'], ans: '15', hint: 'Count up by 3 each time.' },
+      { seq: 'Mon, Tue, Wed, ?', options: ['Fri', 'Thu', 'Sun', 'Sat'], ans: 'Thu', hint: 'Days of the week in order.' },
+      { seq: 'Jan, Feb, Mar, ?', options: ['May', 'Apr', 'Jun', 'Jul'], ans: 'Apr', hint: 'Months of the year in order.' },
+      { seq: '1, 2, 4, 8, ?', options: ['10', '12', '14', '16'], ans: '16', hint: 'Double the number each time.' },
+      { seq: '▲  ▲  ●  ▲  ▲  ?', options: ['▲', '●', '■', '◆'], ans: '●', hint: 'Two triangles, then one circle.' },
+      { seq: '25, 50, 75, ?', options: ['85', '90', '100', '125'], ans: '100', hint: 'Count up by 25 (like quarters).' }
     ];
     let nextSet = [], nextIdx = 0;
 
@@ -1809,21 +1837,47 @@
 
     
     /* ================= 8. QUICK MATH ================= */
-    const MATH_POOL = [
-      { q: '8 + 7 = ?', opts: ['13','14','15','16'], ans: '15', hint: '8 + 2 = 10, then add 5 more.' },
-      { q: '20 − 6 = ?', opts: ['12','13','14','15'], ans: '14', hint: 'Count back 6 from 20.' },
-      { q: '2 quarters + 1 dime = ?', opts: ['55¢','60¢','65¢','70¢'], ans: '60¢', hint: '50¢ + 10¢.' },
-      { q: '9 + 9 = ?', opts: ['16','17','18','19'], ans: '18', hint: 'One less than 9 + 10.' },
-      { q: '15 − 8 = ?', opts: ['6','7','8','9'], ans: '7', hint: '8 + 7 = 15.' },
-      { q: '3 × 4 = ?', opts: ['9','11','12','14'], ans: '12', hint: '4 + 4 + 4.' },
-      { q: '1 dollar − 25¢ = ?', opts: ['65¢','70¢','75¢','80¢'], ans: '75¢', hint: 'Four quarters make a dollar; take one away.' },
-      { q: '12 + 13 = ?', opts: ['23','24','25','26'], ans: '25', hint: '10+10 is 20, plus 2+3.' }
-    ];
-    let mathSet = [], mathIdx = 0;
+    const MATH_BANK = {
+      easy: [
+        { q: '8 + 7 = ?', opts: ['13','14','15','16'], ans: '15', hint: '8 + 2 = 10, then add 5 more.' },
+        { q: '20 − 6 = ?', opts: ['12','13','14','15'], ans: '14', hint: 'Count back 6 from 20.' },
+        { q: '9 + 9 = ?', opts: ['16','17','18','19'], ans: '18', hint: 'One less than 9 + 10.' },
+        { q: '15 − 8 = ?', opts: ['6','7','8','9'], ans: '7', hint: '8 + 7 = 15.' },
+        { q: '6 + 5 = ?', opts: ['10','11','12','13'], ans: '11', hint: '5 + 5 is 10, plus 1.' },
+        { q: '12 + 13 = ?', opts: ['23','24','25','26'], ans: '25', hint: '10+10 is 20, plus 2+3.' },
+        { q: '14 − 5 = ?', opts: ['8','9','10','11'], ans: '9', hint: '9 + 5 = 14.' },
+        { q: '10 + 17 = ?', opts: ['25','26','27','28'], ans: '27', hint: 'Add 1 to the tens place.' }
+      ],
+      medium: [
+        { q: '2 quarters + 1 dime = ?', opts: ['55¢','60¢','65¢','70¢'], ans: '60¢', hint: '50¢ + 10¢.' },
+        { q: '3 × 4 = ?', opts: ['9','11','12','14'], ans: '12', hint: '4 + 4 + 4.' },
+        { q: '1 dollar − 25¢ = ?', opts: ['65¢','70¢','75¢','80¢'], ans: '75¢', hint: 'Four quarters make a dollar; take one away.' },
+        { q: '34 + 18 = ?', opts: ['42','50','52','54'], ans: '52', hint: '34 + 20 = 54, minus 2.' },
+        { q: '5 × 6 = ?', opts: ['25','30','35','36'], ans: '30', hint: 'Count by 5s six times.' },
+        { q: '45 − 17 = ?', opts: ['26','28','30','32'], ans: '28', hint: '45 − 15 = 30, minus 2 more.' },
+        { q: '3 dimes + 2 nickels = ?', opts: ['35¢','40¢','45¢','50¢'], ans: '40¢', hint: '30¢ + 10¢.' },
+        { q: '24 ÷ 4 = ?', opts: ['4','5','6','8'], ans: '6', hint: '4 × 6 = 24.' }
+      ],
+      hard: [
+        { q: '7 × 8 = ?', opts: ['48','54','56','64'], ans: '56', hint: '7 × 7 = 49, plus 7.' },
+        { q: '100 − 37 = ?', opts: ['61','63','67','73'], ans: '63', hint: '100 − 30 = 70, minus 7.' },
+        { q: '$5.00 − $1.75 = ?', opts: ['$3.15','$3.25','$3.50','$3.75'], ans: '$3.25', hint: 'Take away $2.00 ($3.00) and add back 25¢.' },
+        { q: '12 × 6 = ?', opts: ['60','66','72','78'], ans: '72', hint: '10×6 is 60, plus 2×6 is 12.' },
+        { q: '96 ÷ 8 = ?', opts: ['10','11','12','14'], ans: '12', hint: '8 × 12 = 96.' },
+        { q: '48 + 39 = ?', opts: ['77','85','87','89'], ans: '87', hint: '48 + 40 = 88, minus 1.' },
+        { q: 'Half of 150 = ?', opts: ['65','70','75','80'], ans: '75', hint: '75 + 75 = 150.' },
+        { q: '9 × 9 = ?', opts: ['72','80','81','90'], ans: '81', hint: 'One less than 9 × 10.' }
+      ]
+    };
+    let mathDiff = 'easy', mathSet = [], mathIdx = 0;
 
+    function setMathDiff(d) { mathDiff = d; openMathGame(); }
     function openMathGame() {
       openView('mathView', 'Quick Math', 'math');
-      mathSet = shuffleArray(MATH_POOL).slice(0, 5);
+      document.getElementById('mathEasyBtn').classList.toggle('active', mathDiff === 'easy');
+      document.getElementById('mathMedBtn').classList.toggle('active', mathDiff === 'medium');
+      document.getElementById('mathHardBtn').classList.toggle('active', mathDiff === 'hard');
+      mathSet = shuffleArray(MATH_BANK[mathDiff]).slice(0, 5);
       mathIdx = 0;
       renderMathRound();
     }
@@ -1884,7 +1938,15 @@
       { q: 'Which bird is famous for being a symbol of peace?', opts: ['Eagle','Dove','Owl','Hawk'], ans: 'Dove', hint: 'Usually shown in white.' },
       { q: 'How many days are in a standard leap year?', opts: ['364','365','366','367'], ans: '366', hint: 'One extra day in February.' },
       { q: 'Which color do you get when you mix blue and yellow?', opts: ['Purple','Orange','Green','Brown'], ans: 'Green', hint: 'The color of grass.' },
-      { q: 'In which city is the Eiffel Tower located?', opts: ['London','Rome','Paris','Berlin'], ans: 'Paris', hint: 'The capital of France.' }
+      { q: 'In which city is the Eiffel Tower located?', opts: ['London','Rome','Paris','Berlin'], ans: 'Paris', hint: 'The capital of France.' },
+      { q: 'What is the capital city of the United States?', opts: ['New York','Washington, D.C.','Chicago','Boston'], ans: 'Washington, D.C.', hint: 'Where the White House is.' },
+      { q: 'Which mammal is known as the "King of the Jungle"?', opts: ['Tiger','Elephant','Lion','Giraffe'], ans: 'Lion', hint: 'Has a large mane.' },
+      { q: 'How many months in a year have 31 days?', opts: ['5','6','7','8'], ans: '7', hint: 'January, March, May, July, August, October, December.' },
+      { q: 'Which fruit is traditionally used to make cider?', opts: ['Orange','Apple','Grape','Pear'], ans: 'Apple', hint: 'Picked in orchards every autumn.' },
+      { q: 'What is the freezing point of water in Fahrenheit?', opts: ['0°F','12°F','32°F','50°F'], ans: '32°F', hint: 'Below this, rain turns to snow or ice.' },
+      { q: 'Which instrument has 88 keys?', opts: ['Organ','Piano','Accordion','Harp'], ans: 'Piano', hint: 'Black and white keys.' },
+      { q: 'What gas do trees and plants give off that we breathe?', opts: ['Nitrogen','Oxygen','Helium','Carbon'], ans: 'Oxygen', hint: 'Essential for human breathing.' },
+      { q: 'How many sides does a stop sign have?', opts: ['6','7','8','10'], ans: '8', hint: 'It is an octagon.' }
     ];
     let triviaSet = [], triviaIdx = 0;
 
@@ -1946,7 +2008,9 @@
     const MISSING_ITEMS = [
       {icon:'🔑',label:'Key'}, {icon:'☕',label:'Cup'}, {icon:'⌚',label:'Watch'},
       {icon:'🍎',label:'Apple'}, {icon:'📚',label:'Books'}, {icon:'☂️',label:'Umbrella'},
-      {icon:'🕶️',label:'Glasses'}, {icon:'🔔',label:'Bell'}, {icon:'🪴',label:'Plant'}
+      {icon:'🕶️',label:'Glasses'}, {icon:'🔔',label:'Bell'}, {icon:'🪴',label:'Plant'},
+      {icon:'🧢',label:'Hat'}, {icon:'🔦',label:'Flashlight'}, {icon:'📷',label:'Camera'},
+      {icon:'✉️',label:'Letter'}, {icon:'🧤',label:'Glove'}, {icon:'🕯️',label:'Candle'}
     ];
     let missChosen = [], missTarget = null;
 
@@ -2011,19 +2075,40 @@
     }
 
     /* ================= 11. WORD SCRAMBLE ================= */
-    const SCRAMBLE_POOL = [
-      { word: 'PEAR', clue: 'A sweet, bell-shaped fruit' },
-      { word: 'CHAIR', clue: 'Something you sit on at a table' },
-      { word: 'CLOCK', clue: 'Tells you the time of day' },
-      { word: 'BREAD', clue: 'Baked loaf for sandwiches' },
-      { word: 'CLOUD', clue: 'White and fluffy in the sky' },
-      { word: 'PLANT', clue: 'Grows in a garden or pot' }
-    ];
-    let scrSet = [], scrIdx = 0, scrLetters = [], scrPicked = [];
+    const SCRAMBLE_BANK = {
+      easy: [
+        { word: 'PEAR', clue: 'A sweet, bell-shaped fruit' },
+        { word: 'CHAIR', clue: 'Something you sit on at a table' },
+        { word: 'CLOCK', clue: 'Tells you the time of day' },
+        { word: 'BREAD', clue: 'Baked loaf for sandwiches' },
+        { word: 'CLOUD', clue: 'White and fluffy in the sky' },
+        { word: 'PLANT', clue: 'Grows in a garden or pot' },
+        { word: 'SMILE', clue: 'A happy expression on your face' },
+        { word: 'WATER', clue: 'Clear drink from the faucet' },
+        { word: 'HOUSE', clue: 'A place where people live' },
+        { word: 'APPLE', clue: 'A crisp red or green fruit' }
+      ],
+      hard: [
+        { word: 'GARDEN', clue: 'Where flowers and vegetables grow' },
+        { word: 'BRIDGE', clue: 'Crosses over a river or road' },
+        { word: 'PLANET', clue: 'Earth or Mars, for example' },
+        { word: 'KITCHEN', clue: 'Room where meals are cooked' },
+        { word: 'MORNING', clue: 'The early part of the day' },
+        { word: 'PICTURE', clue: 'A photo or painting on a wall' },
+        { word: 'WINDOW', clue: 'Glass opening to see outside' },
+        { word: 'SUMMER', clue: 'The warmest season of the year' },
+        { word: 'BICYCLE', clue: 'Two-wheeled pedal ride' },
+        { word: 'TEACHER', clue: 'Someone who leads a classroom' }
+      ]
+    };
+    let scrDiff = 'easy', scrSet = [], scrIdx = 0, scrLetters = [], scrPicked = [];
 
+    function setScrambleDiff(d) { scrDiff = d; openScrambleGame(); }
     function openScrambleGame() {
       openView('scrambleView', 'Word Scramble', 'scramble');
-      scrSet = shuffleArray(SCRAMBLE_POOL).slice(0, 4);
+      document.getElementById('scrEasyBtn').classList.toggle('active', scrDiff === 'easy');
+      document.getElementById('scrHardBtn').classList.toggle('active', scrDiff === 'hard');
+      scrSet = shuffleArray(SCRAMBLE_BANK[scrDiff]).slice(0, 4);
       scrIdx = 0;
       loadScrambleRound();
     }
@@ -2108,19 +2193,36 @@
     function nextScrambleRound() { scrIdx++; loadScrambleRound(); }
 
     /* ================= 12. FINISH THE PHRASE ================= */
-    const PHRASE_POOL = [
-      { text: 'A penny for your ____', opts: ['thoughts','shoes','lunch','pocket'], ans: 'thoughts', hint: 'What you are thinking.' },
-      { text: 'Better late than ____', opts: ['early','never','slow','lost'], ans: 'never', hint: 'Showing up eventually.' },
-      { text: 'Actions speak louder than ____', opts: ['music','drums','words','bells'], ans: 'words', hint: 'What you say.' },
-      { text: 'Every cloud has a silver ____', opts: ['edge','lining','rain','shadow'], ans: 'lining', hint: 'The inside of a coat.' },
-      { text: 'The early bird catches the ____', opts: ['wind','worm','sun','branch'], ans: 'worm', hint: 'A garden critter.' },
-      { text: 'Piece of ____', opts: ['cake','wood','paper','gold'], ans: 'cake', hint: 'A birthday dessert.' }
-    ];
-    let phraseSet = [], phraseIdx = 0;
+    const PHRASE_BANK = {
+      easy: [
+        { text: 'A penny for your ____', opts: ['thoughts','shoes','lunch','pocket'], ans: 'thoughts', hint: 'What you are thinking.' },
+        { text: 'Better late than ____', opts: ['early','never','slow','lost'], ans: 'never', hint: 'Showing up eventually.' },
+        { text: 'Actions speak louder than ____', opts: ['music','drums','words','bells'], ans: 'words', hint: 'What you say.' },
+        { text: 'Every cloud has a silver ____', opts: ['edge','lining','rain','shadow'], ans: 'lining', hint: 'The inside of a coat.' },
+        { text: 'The early bird catches the ____', opts: ['wind','worm','sun','branch'], ans: 'worm', hint: 'A garden critter.' },
+        { text: 'Piece of ____', opts: ['cake','wood','paper','gold'], ans: 'cake', hint: 'A birthday dessert.' },
+        { text: 'Practice makes ____', opts: ['happy','perfect','easy','fast'], ans: 'perfect', hint: 'Without any flaws.' },
+        { text: 'Time flies when you are having ____', opts: ['fun','rest','tea','luck'], ans: 'fun', hint: 'Enjoying yourself.' }
+      ],
+      hard: [
+        { text: 'A stitch in time saves ____', opts: ['two','five','nine','ten'], ans: 'nine', hint: 'Rhymes with "time".' },
+        { text: 'Bite off more than you can ____', opts: ['hold','chew','see','carry'], ans: 'chew', hint: 'What you do with food.' },
+        { text: 'Hit the nail on the ____', opts: ['board','head','top','point'], ans: 'head', hint: 'The flat top of a nail.' },
+        { text: 'Look before you ____', opts: ['walk','sleep','leap','speak'], ans: 'leap', hint: 'Another word for jump.' },
+        { text: 'Rome was not built in a ____', opts: ['week','day','year','month'], ans: 'day', hint: '24 hours.' },
+        { text: 'Silence is ____', opts: ['silver','golden','quiet','heavy'], ans: 'golden', hint: 'A precious yellow metal.' },
+        { text: 'Barking up the wrong ____', opts: ['door','hill','tree','yard'], ans: 'tree', hint: 'Has leaves and branches.' },
+        { text: 'Don’t judge a book by its ____', opts: ['title','pages','cover','price'], ans: 'cover', hint: 'The outside front.' }
+      ]
+    };
+    let phrDiff = 'easy', phraseSet = [], phraseIdx = 0;
 
+    function setPhraseDiff(d) { phrDiff = d; openPhraseGame(); }
     function openPhraseGame() {
       openView('phraseView', 'Finish the Phrase', 'phrase');
-      phraseSet = shuffleArray(PHRASE_POOL).slice(0, 5);
+      document.getElementById('phrEasyBtn').classList.toggle('active', phrDiff === 'easy');
+      document.getElementById('phrHardBtn').classList.toggle('active', phrDiff === 'hard');
+      phraseSet = shuffleArray(PHRASE_BANK[phrDiff]).slice(0, 5);
       phraseIdx = 0;
       renderPhraseRound();
     }
@@ -2174,18 +2276,25 @@
 
     /* ================= 13. CATEGORY SORT ================= */
     const SORT_SETS = [
-      { aName: 'Tools', a: ['Hammer','Saw','Wrench'], bName: 'Fruit', b: ['Apple','Banana','Orange'] },
-      { aName: 'Kitchen', a: ['Spoon','Plate','Oven'], bName: 'Clothing', b: ['Shirt','Jacket','Hat'] },
-      { aName: 'Weather', a: ['Rain','Snow','Wind'], bName: 'Animals', b: ['Dog','Cat','Robin'] }
+      { aName: 'Tools', a: ['Hammer','Saw','Wrench','Drill','Pliers'], bName: 'Fruit', b: ['Apple','Banana','Orange','Pear','Grape'] },
+      { aName: 'Kitchen', a: ['Spoon','Plate','Oven','Bowl','Kettle'], bName: 'Clothing', b: ['Shirt','Jacket','Hat','Scarf','Glove'] },
+      { aName: 'Weather', a: ['Rain','Snow','Wind','Hail','Fog'], bName: 'Animals', b: ['Dog','Cat','Robin','Deer','Bear'] },
+      { aName: 'Vehicles', a: ['Car','Bus','Train','Boat','Bike'], bName: 'Furniture', b: ['Chair','Table','Sofa','Bed','Desk'] },
+      { aName: 'Drinks', a: ['Coffee','Tea','Juice','Milk','Water'], bName: 'Instruments', b: ['Piano','Drum','Flute','Harp','Guitar'] },
+      { aName: 'Sports', a: ['Golf','Tennis','Soccer','Chess','Swim'], bName: 'Trees', b: ['Oak','Pine','Maple','Birch','Cedar'] }
     ];
-    let sortCur = null, sortPool = [], sortPicked = null, sortA = [], sortB = [];
+    let sortDiff = 'easy', sortCur = null, sortPool = [], sortPicked = null, sortA = [], sortB = [];
 
+    function setSortDiff(d) { sortDiff = d; openSortGame(); }
     function openSortGame() {
       openView('sortView', 'Category Sort', 'sort');
+      document.getElementById('sortEasyBtn').classList.toggle('active', sortDiff === 'easy');
+      document.getElementById('sortHardBtn').classList.toggle('active', sortDiff === 'hard');
       sortCur = SORT_SETS[Math.floor(Math.random() * SORT_SETS.length)];
+      const perBucket = sortDiff === 'easy' ? 3 : 5;
       sortPool = shuffleArray([
-        ...sortCur.a.map(w => ({ w, cat: 'a' })),
-        ...sortCur.b.map(w => ({ w, cat: 'b' }))
+        ...shuffleArray(sortCur.a).slice(0, perBucket).map(w => ({ w, cat: 'a' })),
+        ...shuffleArray(sortCur.b).slice(0, perBucket).map(w => ({ w, cat: 'b' }))
       ]);
       sortPicked = null; sortA = []; sortB = [];
       document.getElementById('sortBanner').classList.add('hidden');
