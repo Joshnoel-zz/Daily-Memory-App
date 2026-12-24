@@ -108,7 +108,7 @@
       background: var(--surface);
       border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
@@ -129,6 +129,95 @@
       cursor: pointer;
     }
 
+    /* Quick Highlights (Recently Played & Suggested) */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .highlight-card:active { transform: scale(0.98); border-color: var(--primary); }
+    .hl-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary-dark);
+    }
+    .hl-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Calendar Modal / Drawer */
+    .calendar-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--primary-soft);
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .cal-header h3 { margin: 0; font-size: 1.05rem; }
+    .cal-summary {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-weekdays div {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+    .cal-day.empty { background: transparent; }
+    .cal-day.today { outline: 2.5px solid var(--primary); color: var(--text); font-weight: 800; }
+    .cal-day.active { background: var(--primary); color: #fff; font-weight: 800; }
+    .cal-day.active.today { outline-offset: 2px; }
+
     .filter-row {
       display: flex;
       gap: 8px;
@@ -145,20 +234,20 @@
       color: var(--text-muted);
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
     .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .game-list { display: flex; flex-direction: column; gap: 14px; }
+    .game-list { display: flex; flex-direction: column; gap: 12px; }
 
     .game-card {
       background: var(--surface);
       border: 2px solid transparent;
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -170,33 +259,50 @@
     }
     .game-card:active { transform: scale(0.98); border-color: var(--primary); }
 
-    .game-info { display: flex; align-items: center; gap: 16px; }
+    .game-info { display: flex; align-items: center; gap: 14px; flex: 1; }
     .game-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: var(--primary-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 26px;
       flex-shrink: 0;
     }
-    .game-card h3 { margin: 0 0 4px; font-size: 1.2rem; color: var(--text); }
-    .game-card p { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+    .game-card h3 { margin: 0 0 2px; font-size: 1.12rem; color: var(--text); }
+    .game-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
 
     .cat-tag {
       display: inline-block;
-      margin-top: 6px;
-      font-size: 0.78rem;
+      margin-top: 4px;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--primary-dark);
     }
 
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      color: var(--border-strong);
+    }
+    .fav-btn.active { color: #F59E0B; }
+
     .status-pill {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
@@ -206,60 +312,14 @@
     }
     .status-pill.done { background: var(--success-bg); color: var(--success-text); }
 
-    /* Activity Calendar Section */
-    .calendar-card {
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
       background: var(--surface);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-top: 20px;
-      box-shadow: var(--shadow);
-    }
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .cal-header h3 { margin: 0; font-size: 1.1rem; }
-    .cal-summary {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: var(--primary-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .cal-weekdays, .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .cal-weekdays div {
-      font-size: 0.78rem;
-      font-weight: 700;
       color: var(--text-muted);
-      padding-bottom: 4px;
-    }
-    .cal-day {
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-alt);
     }
-    .cal-day.empty { background: transparent; }
-    .cal-day.today { outline: 2.5px solid var(--primary); color: var(--text); font-weight: 800; }
-    .cal-day.active {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-    }
-    .cal-day.active.today { outline-offset: 2px; }
 
     /* Shared Game UI */
     .controls-row {
@@ -330,12 +390,7 @@
     }
 
     /* Odd One Out */
-    .odd-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin: 18px 0;
-    }
+    .odd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
     .odd-card {
       background: var(--surface);
       border: 2.5px solid var(--border);
@@ -349,8 +404,6 @@
     }
     .odd-card.correct { background: var(--success-bg); border-color: #22C55E; color: var(--success-text); }
     .odd-card.nudge { background: var(--nudge-bg); border-color: var(--nudge-border); color: var(--nudge-text); }
-
-    
     .odd-card.visual {
       font-size: 3.1rem;
       padding: 22px 12px;
@@ -360,22 +413,10 @@
       justify-content: center;
       gap: 6px;
     }
-    .odd-card.visual .vis-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .odd-card.visual.correct .vis-label { color: var(--success-text); }
-    .odd-card.visual.nudge .vis-label { color: var(--nudge-text); }
+    .odd-card.visual .vis-label { font-size: 0.9rem; font-weight: 700; color: var(--text-muted); }
 
     /* Pattern Sequence */
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      max-width: 340px;
-      margin: 20px auto;
-    }
+    .pattern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 340px; margin: 20px auto; }
     .pad {
       aspect-ratio: 1 / 1;
       border-radius: 22px;
@@ -387,10 +428,94 @@
       transition: transform 0.1s ease, filter 0.15s ease;
       box-shadow: 0 6px 16px rgba(0,0,0,0.12);
     }
-    .pad.lit {
-      transform: scale(0.95);
-      filter: brightness(1.45);
-      outline: 5px solid #FFFFFF;
+    .pad.lit { transform: scale(0.95); filter: brightness(1.45); outline: 5px solid #FFFFFF; }
+
+    /* Matching Pairs */
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 400px;
+      margin: 16px auto;
+    }
+    .pair-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--primary);
+      color: #fff;
+      font-size: 2.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .pair-card.flipped { background: var(--surface); color: var(--text); border-color: var(--primary); }
+    .pair-card.matched { background: var(--success-bg); color: var(--success-text); border-color: #22C55E; }
+
+    /* Word Search */
+    .ws-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .ws-word {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .ws-word.found {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #22C55E;
+      text-decoration: line-through;
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .ws-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .ws-cell.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .ws-cell.found { background: var(--success-bg); color: var(--success-text); border-color: #86EFAC; }
+
+    /* What Comes Next? */
+    .seq-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: var(--shadow);
+      margin: 14px 0 18px;
+      color: var(--primary-dark);
     }
 
     /* Sudoku */
@@ -507,11 +632,30 @@
           <h2 id="greetingText">Good day!</h2>
           <p id="dateText">Choose a game below.</p>
         </div>
-        <button class="streak-pill" id="streakBadge" onclick="document.getElementById('calendarCard').scrollIntoView({behavior:'smooth'})">🔥 0 days</button>
+        <button class="streak-pill" id="streakBadge" onclick="toggleCalendar()">🔥 0 days</button>
       </div>
+
+      <!-- HIDDEN-BY-DEFAULT CALENDAR (toggled by streak pill) -->
+      <div class="calendar-card hidden" id="calendarCard">
+        <div class="cal-header">
+          <h3 id="calMonthTitle">This Month</h3>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="cal-summary" id="calDaysCount">0 days logged</span>
+            <button class="btn" style="padding:4px 10px; font-size:0.85rem;" onclick="toggleCalendar()">Close</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <!-- RECENT & SUGGESTED HIGHLIGHTS -->
+      <div class="highlight-grid" id="highlightGrid"></div>
 
       <div class="filter-row" id="filterRow">
         <button class="chip active" onclick="setFilter('All', this)">All Games</button>
+        <button class="chip" onclick="setFilter('Favorites', this)">★ Favorites</button>
         <button class="chip" onclick="setFilter('Thinking', this)">Thinking</button>
         <button class="chip" onclick="setFilter('Memory', this)">Memory</button>
         <button class="chip" onclick="setFilter('Logic', this)">Logic</button>
@@ -519,17 +663,63 @@
       </div>
 
       <div class="game-list" id="gameList"></div>
+    </section>
 
-      <!-- MONTHLY ACTIVITY CALENDAR -->
-      <div class="calendar-card" id="calendarCard">
-        <div class="cal-header">
-          <h3 id="calMonthTitle">This Month</h3>
-          <span class="cal-summary" id="calDaysCount">0 days logged</span>
+    <!-- MATCHING PAIRS -->
+    <section id="pairsView" class="hidden">
+      <div class="controls-row">
+        <div class="segmented">
+          <button id="pairsEasyBtn" class="active" onclick="setPairsDiff('easy')">Easy (4×3)</button>
+          <button id="pairsClassicBtn" onclick="setPairsDiff('classic')">Classic (4×4)</button>
         </div>
-        <div class="cal-weekdays">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        <button class="btn" onclick="openPairsGame()">Shuffle</button>
+      </div>
+      <div style="text-align:center; font-weight:700; color:var(--text-muted);" id="pairsProgress">Pairs found: 0 / 6</div>
+      <div id="pairsBanner" class="banner hidden">🎉 Wonderful memory! All pairs matched.</div>
+      <div class="pairs-grid" id="pairsGrid"></div>
+      <div class="action-footer hidden" id="pairsEndActions">
+        <button class="btn btn-primary" onclick="openPairsGame()">Play Again</button>
+        <button class="btn" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- WORD SEARCH -->
+    <section id="wsView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--primary-dark);" id="wsTheme">Theme: Garden</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="shuffleWordSearch()">New Theme</button>
+          <button class="btn btn-soft" onclick="wsHint()">Hint</button>
         </div>
-        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div id="wsBanner" class="banner hidden">🎉 Great scanning! You found every word.</div>
+      <div class="ws-words" id="wsWordList"></div>
+      <div class="ws-grid" id="wsGrid"></div>
+      <p style="text-align:center; font-size:0.86rem; color:var(--text-muted); margin-top:10px;">Tap the first letter and last letter of each word.</p>
+      <div class="action-footer hidden" id="wsEndActions">
+        <button class="btn btn-primary" onclick="shuffleWordSearch()">Play Again (New Theme)</button>
+        <button class="btn" onclick="showHome()">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- WHAT COMES NEXT? -->
+    <section id="nextView" class="hidden">
+      <div class="controls-row">
+        <span style="font-weight:700; color:var(--text-muted);" id="nextProgress">Round 1 of 4</span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="openNextGame()">Shuffle Set</button>
+          <button class="btn btn-soft" onclick="nextHint()">Hint</button>
+        </div>
+      </div>
+      <div id="nextBanner" class="banner hidden"></div>
+      <div id="nextNudge" class="nudge-banner hidden"></div>
+      <h3 style="text-align:center; margin:8px 0 4px;">What comes next?</h3>
+      <div class="seq-box" id="seqBox">2, 4, 6, 8, ?</div>
+      <div class="odd-grid" id="nextOptions"></div>
+      <div class="action-footer">
+        <button id="nextRoundBtn" class="btn btn-primary hidden" onclick="advanceNextRound()">Next Round →</button>
+        <button id="nextReplayBtn" class="btn btn-primary hidden" onclick="openNextGame()">Play Again (New Shuffle)</button>
+        <button id="nextHomeBtn" class="btn hidden" onclick="showHome()">← Back to Home</button>
       </div>
     </section>
 
@@ -582,7 +772,7 @@
       </div>
     </section>
 
-    <!-- GENTLE SUDOKU -->
+    <!-- SUDOKU -->
     <section id="sudokuView" class="hidden">
       <div class="controls-row">
         <div class="segmented">
@@ -627,16 +817,18 @@
 
   <script>
     /* =====================================================================
-       SCALABLE GAME REGISTRY
+       SCALABLE GAME REGISTRY (7 games)
     ===================================================================== */
     const GAME_REGISTRY = [
-      { id: 'odd', title: 'Odd One Out', subtitle: 'Spot the word that does not belong', category: 'Thinking', icon: '🧩', open: openOddGame },
-      { id: 'pattern', title: 'Pattern Sequence', subtitle: 'Calm visual & number memory', category: 'Memory', icon: '🎨', open: openPatternGame },
-      { id: 'sudoku', title: 'Sudoku', subtitle: '4×4 Quick or 9×9 Classic logic', category: 'Logic', icon: '🔢', open: openSudoku },
+      { id: 'pairs', title: 'Matching Pairs', subtitle: 'Flip tiles to find matching pictures', category: 'Memory', icon: '🃏', open: openPairsGame },
+      { id: 'wordsearch', title: 'Word Search', subtitle: 'Find themed words in an 8×8 grid', category: 'Words', icon: '🔍', open: openWordSearch },
+      { id: 'next', title: 'What Comes Next?', subtitle: 'Spot the number or shape pattern', category: 'Thinking', icon: '➡️', open: openNextGame },
+      { id: 'odd', title: 'Odd One Out', subtitle: 'Spot the word or picture that differs', category: 'Thinking', icon: '🧩', open: openOddGame },
+      { id: 'pattern', title: 'Pattern Sequence', subtitle: 'Visual & number memory recall', category: 'Memory', icon: '🎨', open: openPatternGame },
+      { id: 'sudoku', title: 'Sudoku', subtitle: '4×4 Easy or 9×9 Classic logic', category: 'Logic', icon: '🔢', open: openSudoku },
       { id: 'crossword', title: 'Mini Crossword', subtitle: 'Short 5×5 daily word recall', category: 'Words', icon: '✏️', open: openCrossword }
     ];
 
-    /* Helper: Fisher-Yates shuffle */
     function shuffleArray(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -659,7 +851,7 @@
       localStorage.setItem('dm_contrast', document.body.classList.contains('high-contrast') ? '1' : '0');
     }
 
-    /* Storage, Streak & Monthly Activity Log */
+    /* Storage, Favorites, Recent & Activity Log */
     function todayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -668,6 +860,23 @@
       try { const r = localStorage.getItem('dm_' + k); return r ? JSON.parse(r) : fb; } catch { return fb; }
     }
     function saveJSON(k, v) { localStorage.setItem('dm_' + k, JSON.stringify(v)); }
+
+    function toggleFavorite(gameId, e) {
+      e.stopPropagation();
+      const favs = loadJSON('favorites', []);
+      const idx = favs.indexOf(gameId);
+      if (idx === -1) favs.push(gameId);
+      else favs.splice(idx, 1);
+      saveJSON('favorites', favs);
+      renderHome();
+    }
+
+    function recordPlayed(gameId) {
+      saveJSON('last_played', gameId);
+      const timestamps = loadJSON('last_played_map', {});
+      timestamps[gameId] = Date.now();
+      saveJSON('last_played_map', timestamps);
+    }
 
     function markDone(gameId) {
       const tKey = todayKey();
@@ -683,21 +892,23 @@
           saveJSON('streak', s);
         }
       }
-      // Log date for the monthly calendar
       const log = loadJSON('activity_dates', {});
       log[tKey] = true;
       saveJSON('activity_dates', log);
-
       renderHome();
+    }
+
+    function toggleCalendar() {
+      const card = document.getElementById('calendarCard');
+      card.classList.toggle('hidden');
+      if (!card.classList.contains('hidden')) renderCalendar();
     }
 
     function renderCalendar() {
       const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const monthName = now.toLocaleString(undefined, { month: 'long', year: 'numeric' });
-      document.getElementById('calMonthTitle').textContent = monthName;
-
+      const year = now.getFullYear(), month = now.getMonth();
+      document.getElementById('calMonthTitle').textContent =
+        now.toLocaleString(undefined, { month: 'long', year: 'numeric' });
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const log = loadJSON('activity_dates', {});
@@ -705,13 +916,11 @@
 
       const grid = document.getElementById('calGrid');
       grid.innerHTML = '';
-
       for (let i = 0; i < firstDay; i++) {
         const empty = document.createElement('div');
         empty.className = 'cal-day empty';
         grid.appendChild(empty);
       }
-
       let activeCount = 0;
       for (let day = 1; day <= daysInMonth; day++) {
         const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
@@ -719,13 +928,9 @@
         cell.className = 'cal-day';
         cell.textContent = day;
         if (day === todayDate) cell.classList.add('today');
-        if (log[dateKey]) {
-          cell.classList.add('active');
-          activeCount++;
-        }
+        if (log[dateKey]) { cell.classList.add('active'); activeCount++; }
         grid.appendChild(cell);
       }
-
       document.getElementById('calDaysCount').textContent =
         `${activeCount} day${activeCount === 1 ? '' : 's'} logged`;
     }
@@ -745,7 +950,8 @@
       document.getElementById('headerTitle').textContent = 'Daily Mind';
       renderHome();
     }
-    function openView(id, title) {
+    function openView(id, title, gameId) {
+      if (gameId) recordPlayed(gameId);
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       document.getElementById(id).classList.remove('hidden');
       document.getElementById('backBtn').classList.remove('hidden');
@@ -758,14 +964,44 @@
       const s = loadJSON('streak', { count: 0 });
       document.getElementById('streakBadge').textContent = `🔥 ${s.count} day${s.count===1?'':'s'}`;
 
+      // Highlights: Recently Played & Suggested (least recently played)
+      const hl = document.getElementById('highlightGrid');
+      hl.innerHTML = '';
+      const lastId = loadJSON('last_played', null);
+      const timestamps = loadJSON('last_played_map', {});
+      const recentGame = GAME_REGISTRY.find(g => g.id === lastId) || GAME_REGISTRY[0];
+      const sortedLeast = [...GAME_REGISTRY].sort((a, b) => (timestamps[a.id] || 0) - (timestamps[b.id] || 0));
+      const suggestedGame = sortedLeast.find(g => g.id !== recentGame.id) || GAME_REGISTRY[1];
+
+      const cards = [
+        { label: lastId ? 'Recently Played' : 'Quick Start', game: recentGame },
+        { label: 'Try Something New', game: suggestedGame }
+      ];
+      cards.forEach(c => {
+        const el = document.createElement('button');
+        el.className = 'highlight-card';
+        el.onclick = c.game.open;
+        el.innerHTML = `<span class="hl-label">${c.label}</span><span class="hl-title">${c.game.icon} ${c.game.title}</span>`;
+        hl.appendChild(el);
+      });
+
+      const favs = loadJSON('favorites', []);
       const doneMap = loadJSON('done_' + todayKey(), {});
       const list = document.getElementById('gameList');
       list.innerHTML = '';
 
-      GAME_REGISTRY
-        .filter(g => currentFilter === 'All' || g.category === currentFilter)
-        .forEach(g => {
-          const btn = document.createElement('button');
+      const filtered = GAME_REGISTRY.filter(g => {
+        if (currentFilter === 'All') return true;
+        if (currentFilter === 'Favorites') return favs.includes(g.id);
+        return g.category === currentFilter;
+      });
+
+      if (!filtered.length && currentFilter === 'Favorites') {
+        list.innerHTML = `<div class="empty-state">Tap the ★ star next to any game to save it here.</div>`;
+      } else {
+        filtered.forEach(g => {
+          const isFav = favs.includes(g.id);
+          const btn = document.createElement('div');
           btn.className = 'game-card';
           btn.onclick = g.open;
           btn.innerHTML = `
@@ -777,15 +1013,250 @@
                 <span class="cat-tag">${g.category}</span>
               </div>
             </div>
-            <span class="status-pill ${doneMap[g.id] ? 'done' : ''}">${doneMap[g.id] ? '✓ Done' : 'Play'}</span>
+            <div class="card-actions">
+              <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${g.id}', event)" aria-label="Favorite">${isFav ? '★' : '☆'}</button>
+              <span class="status-pill ${doneMap[g.id] ? 'done' : ''}">${doneMap[g.id] ? '✓ Done' : 'Play'}</span>
+            </div>
           `;
           list.appendChild(btn);
         });
-
-      renderCalendar();
+      }
+      if (!document.getElementById('calendarCard').classList.contains('hidden')) renderCalendar();
     }
 
-    /* ================= 1. ODD ONE OUT (Easy 4 words / Challenging 6 words) ================= */
+    /* ================= 1. MATCHING PAIRS ================= */
+    const PAIR_ICONS = ['🍎','🌻','🐶','☕','🚗','🌙','🎸','⛵'];
+    let pairsDiff = 'easy', pairCards = [], pairFlipped = [], pairMatched = 0, pairLock = false;
+
+    function setPairsDiff(d) { pairsDiff = d; openPairsGame(); }
+    function openPairsGame() {
+      openView('pairsView', 'Matching Pairs', 'pairs');
+      document.getElementById('pairsEasyBtn').classList.toggle('active', pairsDiff === 'easy');
+      document.getElementById('pairsClassicBtn').classList.toggle('active', pairsDiff === 'classic');
+      const totalPairs = pairsDiff === 'easy' ? 6 : 8;
+      const chosen = shuffleArray(PAIR_ICONS).slice(0, totalPairs);
+      pairCards = shuffleArray([...chosen, ...chosen]);
+      pairFlipped = []; pairMatched = 0; pairLock = false;
+      document.getElementById('pairsBanner').classList.add('hidden');
+      document.getElementById('pairsEndActions').classList.add('hidden');
+      document.getElementById('pairsProgress').textContent = `Pairs found: 0 / ${totalPairs}`;
+
+      const grid = document.getElementById('pairsGrid');
+      grid.innerHTML = '';
+      pairCards.forEach((icon, i) => {
+        const b = document.createElement('button');
+        b.className = 'pair-card';
+        b.textContent = '?';
+        b.onclick = () => flipPair(i, b);
+        grid.appendChild(b);
+      });
+    }
+    function flipPair(i, el) {
+      if (pairLock || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+      el.classList.add('flipped');
+      el.textContent = pairCards[i];
+      pairFlipped.push({ i, el });
+      if (pairFlipped.length === 2) {
+        pairLock = true;
+        const [a, b] = pairFlipped;
+        const totalPairs = pairCards.length / 2;
+        if (pairCards[a.i] === pairCards[b.i]) {
+          a.el.classList.add('matched'); b.el.classList.add('matched');
+          pairMatched++;
+          pairFlipped = []; pairLock = false;
+          document.getElementById('pairsProgress').textContent = `Pairs found: ${pairMatched} / ${totalPairs}`;
+          if (pairMatched === totalPairs) {
+            document.getElementById('pairsBanner').classList.remove('hidden');
+            document.getElementById('pairsEndActions').classList.remove('hidden');
+            markDone('pairs');
+          }
+        } else {
+          setTimeout(() => {
+            a.el.classList.remove('flipped'); a.el.textContent = '?';
+            b.el.classList.remove('flipped'); b.el.textContent = '?';
+            pairFlipped = []; pairLock = false;
+          }, 800);
+        }
+      }
+    }
+
+    /* ================= 2. WORD SEARCH (8x8) ================= */
+    const WS_THEMES = [
+      { name: 'Garden', words: ['ROSE','TREE','LEAF','SEED','SOIL'] },
+      { name: 'Kitchen', words: ['FORK','OVEN','BOWL','SINK','CUP'] },
+      { name: 'Weather', words: ['RAIN','WIND','SNOW','SUN','FOG'] }
+    ];
+    let wsIdx = 0, wsGridData = [], wsPlaced = [], wsFound = new Set(), wsFirst = null;
+
+    function openWordSearch() { openView('wsView', 'Word Search', 'wordsearch'); loadWordSearch(wsIdx); }
+    function shuffleWordSearch() { wsIdx = (wsIdx + 1) % WS_THEMES.length; loadWordSearch(wsIdx); }
+    function loadWordSearch(idx) {
+      const theme = WS_THEMES[idx];
+      document.getElementById('wsTheme').textContent = `Theme: ${theme.name}`;
+      document.getElementById('wsBanner').classList.add('hidden');
+      document.getElementById('wsEndActions').classList.add('hidden');
+      wsFound = new Set(); wsFirst = null; wsPlaced = [];
+      wsGridData = Array.from({ length: 8 }, () => Array(8).fill(''));
+
+      // Place words horizontally or vertically cleanly
+      theme.words.forEach((word, wIdx) => {
+        const horiz = wIdx % 2 === 0;
+        let placed = false;
+        for (let tries = 0; tries < 50 && !placed; tries++) {
+          const r = horiz ? Math.floor(Math.random() * 8) : Math.floor(Math.random() * (8 - word.length + 1));
+          const c = horiz ? Math.floor(Math.random() * (8 - word.length + 1)) : Math.floor(Math.random() * 8);
+          let ok = true;
+          for (let k = 0; k < word.length; k++) {
+            const rr = r + (horiz ? 0 : k), cc = c + (horiz ? k : 0);
+            if (wsGridData[rr][cc] && wsGridData[rr][cc] !== word[k]) ok = false;
+          }
+          if (ok) {
+            const cells = [];
+            for (let k = 0; k < word.length; k++) {
+              const rr = r + (horiz ? 0 : k), cc = c + (horiz ? k : 0);
+              wsGridData[rr][cc] = word[k];
+              cells.push(`${rr},${cc}`);
+            }
+            wsPlaced.push({ word, cells });
+            placed = true;
+          }
+        }
+      });
+
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          if (!wsGridData[r][c]) wsGridData[r][c] = letters[Math.floor(Math.random() * letters.length)];
+        }
+      }
+      renderWordSearch();
+    }
+    function renderWordSearch() {
+      const wl = document.getElementById('wsWordList');
+      wl.innerHTML = '';
+      wsPlaced.forEach(p => {
+        const span = document.createElement('span');
+        span.className = 'ws-word' + (wsFound.has(p.word) ? ' found' : '');
+        span.textContent = p.word;
+        wl.appendChild(span);
+      });
+
+      const foundCells = new Set();
+      wsPlaced.forEach(p => { if (wsFound.has(p.word)) p.cells.forEach(k => foundCells.add(k)); });
+
+      const g = document.getElementById('wsGrid');
+      g.innerHTML = '';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const key = `${r},${c}`;
+          const btn = document.createElement('button');
+          btn.className = 'ws-cell';
+          if (foundCells.has(key)) btn.classList.add('found');
+          if (wsFirst && wsFirst.r === r && wsFirst.c === c) btn.classList.add('selected');
+          btn.textContent = wsGridData[r][c];
+          btn.onclick = () => tapWsCell(r, c);
+          g.appendChild(btn);
+        }
+      }
+    }
+    function tapWsCell(r, c) {
+      if (!wsFirst) { wsFirst = { r, c }; renderWordSearch(); return; }
+      const start = `${wsFirst.r},${wsFirst.c}`, end = `${r},${c}`;
+      const match = wsPlaced.find(p =>
+        !wsFound.has(p.word) &&
+        ((p.cells[0] === start && p.cells[p.cells.length - 1] === end) ||
+         (p.cells[0] === end && p.cells[p.cells.length - 1] === start))
+      );
+      wsFirst = null;
+      if (match) {
+        wsFound.add(match.word);
+        if (wsFound.size === wsPlaced.length) {
+          document.getElementById('wsBanner').classList.remove('hidden');
+          document.getElementById('wsEndActions').classList.remove('hidden');
+          markDone('wordsearch');
+        }
+      }
+      renderWordSearch();
+    }
+    function wsHint() {
+      const next = wsPlaced.find(p => !wsFound.has(p.word));
+      if (!next) return;
+      wsFound.add(next.word);
+      if (wsFound.size === wsPlaced.length) {
+        document.getElementById('wsBanner').classList.remove('hidden');
+        document.getElementById('wsEndActions').classList.remove('hidden');
+        markDone('wordsearch');
+      }
+      renderWordSearch();
+    }
+
+    /* ================= 3. WHAT COMES NEXT? ================= */
+    const NEXT_POOL = [
+      { seq: '2, 4, 6, 8, ?', options: ['9', '10', '11', '12'], ans: '10', hint: 'Count up by 2 each time.' },
+      { seq: '5, 10, 15, 20, ?', options: ['22', '24', '25', '30'], ans: '25', hint: 'Count up by 5 each time.' },
+      { seq: '10, 9, 8, 7, ?', options: ['5', '6', '8', '4'], ans: '6', hint: 'Count down by 1.' },
+      { seq: '●  ■  ●  ■  ?', options: ['▲', '●', '■', '◆'], ans: '●', hint: 'It alternates circle, square.' },
+      { seq: 'A, C, E, G, ?', options: ['H', 'I', 'J', 'K'], ans: 'I', hint: 'Skip one letter each time.' },
+      { seq: '100, 90, 80, 70, ?', options: ['50', '60', '65', '75'], ans: '60', hint: 'Count down by 10.' }
+    ];
+    let nextSet = [], nextIdx = 0;
+
+    function openNextGame() {
+      openView('nextView', 'What Comes Next?', 'next');
+      nextSet = shuffleArray(NEXT_POOL).slice(0, 4);
+      nextIdx = 0;
+      renderNextRound();
+    }
+    function renderNextRound() {
+      const item = nextSet[nextIdx];
+      document.getElementById('nextProgress').textContent = `Round ${nextIdx+1} of ${nextSet.length}`;
+      document.getElementById('seqBox').textContent = item.seq;
+      document.getElementById('nextBanner').classList.add('hidden');
+      document.getElementById('nextNudge').classList.add('hidden');
+      document.getElementById('nextRoundBtn').classList.add('hidden');
+      document.getElementById('nextReplayBtn').classList.add('hidden');
+      document.getElementById('nextHomeBtn').classList.add('hidden');
+
+      const opts = document.getElementById('nextOptions');
+      opts.innerHTML = '';
+      shuffleArray(item.options).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'odd-card';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (opt === item.ans) {
+            b.classList.add('correct');
+            document.getElementById('nextNudge').classList.add('hidden');
+            const ban = document.getElementById('nextBanner');
+            if (nextIdx < nextSet.length - 1) {
+              ban.textContent = `✓ Nice pattern spotting! ${item.hint}`;
+              ban.classList.remove('hidden');
+              document.getElementById('nextRoundBtn').classList.remove('hidden');
+            } else {
+              markDone('next');
+              ban.textContent = `🎉 You finished all rounds!`;
+              ban.classList.remove('hidden');
+              document.getElementById('nextReplayBtn').classList.remove('hidden');
+              document.getElementById('nextHomeBtn').classList.remove('hidden');
+            }
+          } else {
+            b.classList.add('nudge');
+            const n = document.getElementById('nextNudge');
+            n.textContent = `Not quite — ${item.hint}`;
+            n.classList.remove('hidden');
+          }
+        };
+        opts.appendChild(b);
+      });
+    }
+    function nextHint() {
+      const n = document.getElementById('nextNudge');
+      n.textContent = `Hint: ${nextSet[nextIdx].hint}`;
+      n.classList.remove('hidden');
+    }
+    function advanceNextRound() { nextIdx++; renderNextRound(); }
+
+    /* ================= 4. ODD ONE OUT ================= */
     const ODD_POOL = [
       { category: ["Apple", "Banana", "Orange", "Grape", "Pear"], odd: "Chair", reason: "Chair is furniture, while the others are fruits." },
       { category: ["Violin", "Piano", "Drum", "Flute", "Guitar"], odd: "Hammer", reason: "Hammer is a tool, while the others are musical instruments." },
@@ -801,67 +1272,33 @@
       { category: ["Kitchen", "Bedroom", "Garage", "Attic", "Den"], odd: "Hat", reason: "Hat is clothing, while the others are parts of a home." }
     ];
     const ODD_VISUAL_POOL = [
-      {
-        items: [{ icon: "🍎", label: "Apple" }, { icon: "🍌", label: "Banana" }, { icon: "🍊", label: "Orange" }, { icon: "🍇", label: "Grapes" }, { icon: "🍓", label: "Strawberry" }],
-        odd: { icon: "🪑", label: "Chair" },
-        reason: "The chair is furniture, while the others are fruits."
-      },
-      {
-        items: [{ icon: "🚗", label: "Car" }, { icon: "🚌", label: "Bus" }, { icon: "🚲", label: "Bicycle" }, { icon: "✈️", label: "Airplane" }, { icon: "🚂", label: "Train" }],
-        odd: { icon: "🌷", label: "Tulip" },
-        reason: "The tulip is a flower, while the others are vehicles."
-      },
-      {
-        items: [{ icon: "🐶", label: "Dog" }, { icon: "🐱", label: "Cat" }, { icon: "🐰", label: "Rabbit" }, { icon: "🐦", label: "Bird" }, { icon: "🐢", label: "Turtle" }],
-        odd: { icon: "⏰", label: "Clock" },
-        reason: "The clock is an object, while the others are animals."
-      },
-      {
-        items: [{ icon: "☕", label: "Coffee" }, { icon: "🍵", label: "Tea" }, { icon: "🧃", label: "Juice" }, { icon: "🥛", label: "Milk" }, { icon: "🥤", label: "Drink" }],
-        odd: { icon: "👟", label: "Shoe" },
-        reason: "The shoe is footwear, while the others are drinks."
-      },
-      {
-        items: [{ icon: "☀️", label: "Sun" }, { icon: "🌧️", label: "Rain" }, { icon: "⛅", label: "Cloud" }, { icon: "❄️", label: "Snow" }, { icon: "🌈", label: "Rainbow" }],
-        odd: { icon: "📚", label: "Books" },
-        reason: "Books are for reading, while the others are weather."
-      },
-      {
-        items: [{ icon: "🎸", label: "Guitar" }, { icon: "🎹", label: "Piano" }, { icon: "🥁", label: "Drum" }, { icon: "🎺", label: "Trumpet" }, { icon: "🎻", label: "Violin" }],
-        odd: { icon: "🔨", label: "Hammer" },
-        reason: "The hammer is a tool, while the others are musical instruments."
-      }
+      { items: [{icon:"🍎",label:"Apple"},{icon:"🍌",label:"Banana"},{icon:"🍊",label:"Orange"},{icon:"🍇",label:"Grapes"},{icon:"🍓",label:"Strawberry"}], odd: {icon:"🪑",label:"Chair"}, reason: "The chair is furniture, while the others are fruits." },
+      { items: [{icon:"🚗",label:"Car"},{icon:"🚌",label:"Bus"},{icon:"🚲",label:"Bicycle"},{icon:"✈️",label:"Airplane"},{icon:"🚂",label:"Train"}], odd: {icon:"🌷",label:"Tulip"}, reason: "The tulip is a flower, while the others are vehicles." },
+      { items: [{icon:"🐶",label:"Dog"},{icon:"🐱",label:"Cat"},{icon:"🐰",label:"Rabbit"},{icon:"🐦",label:"Bird"},{icon:"🐢",label:"Turtle"}], odd: {icon:"⏰",label:"Clock"}, reason: "The clock is an object, while the others are animals." },
+      { items: [{icon:"☕",label:"Coffee"},{icon:"🍵",label:"Tea"},{icon:"🧃",label:"Juice"},{icon:"🥛",label:"Milk"},{icon:"🥤",label:"Drink"}], odd: {icon:"👟",label:"Shoe"}, reason: "The shoe is footwear, while the others are drinks." },
+      { items: [{icon:"☀️",label:"Sun"},{icon:"🌧️",label:"Rain"},{icon:"⛅",label:"Cloud"},{icon:"❄️",label:"Snow"},{icon:"🌈",label:"Rainbow"}], odd: {icon:"📚",label:"Books"}, reason: "Books are for reading, while the others are weather." },
+      { items: [{icon:"🎸",label:"Guitar"},{icon:"🎹",label:"Piano"},{icon:"🥁",label:"Drum"},{icon:"🎺",label:"Trumpet"},{icon:"🎻",label:"Violin"}], odd: {icon:"🔨",label:"Hammer"}, reason: "The hammer is a tool, while the others are musical instruments." }
     ];
+    let oddDiff = 'easy', oddSet = [], oddIdx = 0;
 
-    let oddDiff = 'easy';
-    let oddSet = [];
-    let oddIdx = 0;
-
-    function setOddDiff(diff) {
-      oddDiff = diff;
-      openOddGame();
-    }
-
+    function setOddDiff(diff) { oddDiff = diff; openOddGame(); }
     function openOddGame() {
-      openView('oddView', 'Odd One Out');
+      openView('oddView', 'Odd One Out', 'odd');
       document.getElementById('oddEasyBtn').classList.toggle('active', oddDiff === 'easy');
       document.getElementById('oddHardBtn').classList.toggle('active', oddDiff === 'hard');
       document.getElementById('oddVisualBtn').classList.toggle('active', oddDiff === 'visual');
-
       const promptEl = document.getElementById('oddPrompt');
       if (oddDiff === 'visual') {
         promptEl.textContent = 'Which picture does not belong?';
         oddSet = shuffleArray(ODD_VISUAL_POOL).slice(0, 4).map(item => {
-          const chosen = shuffleArray(item.items).slice(0, 5);
-          const cards = shuffleArray([...chosen, item.odd]);
+          const cards = shuffleArray([...shuffleArray(item.items).slice(0, 5), item.odd]);
           return { cards, answer: cards.findIndex(c => c.icon === item.odd.icon), reason: item.reason, isVisual: true };
         });
       } else {
         promptEl.textContent = 'Which word does not belong?';
-        const neededCats = oddDiff === 'easy' ? 3 : 5;
+        const needed = oddDiff === 'easy' ? 3 : 5;
         oddSet = shuffleArray(ODD_POOL).slice(0, 4).map(item => {
-          const chosen = shuffleArray(item.category).slice(0, neededCats);
-          const words = shuffleArray([...chosen, item.odd]);
+          const words = shuffleArray([...shuffleArray(item.category).slice(0, needed), item.odd]);
           return { words, answer: words.indexOf(item.odd), reason: item.reason, isVisual: false };
         });
       }
@@ -879,20 +1316,15 @@
 
       const grid = document.getElementById('oddGrid');
       grid.innerHTML = '';
-      const list = r.isVisual ? r.cards : r.words;
-      list.forEach((w, i) => {
+      (r.isVisual ? r.cards : r.words).forEach((w, i) => {
         const b = document.createElement('button');
         b.className = 'odd-card' + (r.isVisual ? ' visual' : '');
-        if (r.isVisual) {
-          b.innerHTML = `<span>${w.icon}</span><span class="vis-label">${w.label}</span>`;
-        } else {
-          b.textContent = w;
-        }
+        b.innerHTML = r.isVisual ? `<span>${w.icon}</span><span class="vis-label">${w.label}</span>` : w;
         b.onclick = () => {
           if (i === r.answer) {
             b.classList.add('correct');
-            const ban = document.getElementById('oddBanner');
             document.getElementById('oddNudge').classList.add('hidden');
+            const ban = document.getElementById('oddBanner');
             if (oddIdx < oddSet.length - 1) {
               ban.textContent = `✓ Nice catch! ${r.reason}`;
               ban.classList.remove('hidden');
@@ -907,7 +1339,7 @@
           } else {
             b.classList.add('nudge');
             const n = document.getElementById('oddNudge');
-            n.textContent = "Almost! Try looking for the word that belongs in a different category.";
+            n.textContent = "Almost! Try looking for the one that belongs in a different category.";
             n.classList.remove('hidden');
           }
         };
@@ -921,14 +1353,11 @@
     }
     function nextOddRound() { oddIdx++; renderOddRound(); }
 
-    /* ================= 2. PATTERN SEQUENCE ================= */
-    let patSeq = [];
-    let patUser = [];
-    let patLen = 3;
-    let patPlaying = false;
+    /* ================= 5. PATTERN SEQUENCE ================= */
+    let patSeq = [], patUser = [], patLen = 3, patPlaying = false;
 
     function openPatternGame() {
-      openView('patternView', 'Pattern Sequence');
+      openView('patternView', 'Pattern Sequence', 'pattern');
       document.getElementById('patBanner').classList.add('hidden');
       document.getElementById('patNudge').classList.add('hidden');
       document.getElementById('patHomeBtn').classList.add('hidden');
@@ -936,11 +1365,7 @@
       document.getElementById('patStartBtn').classList.remove('hidden');
       document.getElementById('patLevelText').textContent = `Length: ${patLen} steps`;
     }
-    function shufflePattern() {
-      patLen = 3;
-      document.getElementById('patLevelText').textContent = `Length: ${patLen} steps`;
-      startPatternGame();
-    }
+    function shufflePattern() { patLen = 3; document.getElementById('patLevelText').textContent = `Length: ${patLen} steps`; startPatternGame(); }
     function startPatternGame() {
       patSeq = Array.from({ length: patLen }, () => Math.floor(Math.random() * 4));
       patUser = [];
@@ -952,8 +1377,7 @@
     }
     function playPattern() {
       if (!patSeq.length) { startPatternGame(); return; }
-      patPlaying = true;
-      patUser = [];
+      patPlaying = true; patUser = [];
       document.getElementById('patStatus').textContent = 'Watch closely...';
       const pads = document.querySelectorAll('#patternGrid .pad');
       patSeq.forEach((p, idx) => {
@@ -961,10 +1385,7 @@
           pads[p].classList.add('lit');
           setTimeout(() => pads[p].classList.remove('lit'), 520);
           if (idx === patSeq.length - 1) {
-            setTimeout(() => {
-              patPlaying = false;
-              document.getElementById('patStatus').textContent = 'Your turn — tap the same order.';
-            }, 600);
+            setTimeout(() => { patPlaying = false; document.getElementById('patStatus').textContent = 'Your turn — tap the same order.'; }, 600);
           }
         }, idx * 850 + 300);
       });
@@ -974,7 +1395,6 @@
       const pads = document.querySelectorAll('#patternGrid .pad');
       pads[n].classList.add('lit');
       setTimeout(() => pads[n].classList.remove('lit'), 200);
-
       if (patSeq[patUser.length] === n) {
         patUser.push(n);
         if (patUser.length === patSeq.length) {
@@ -996,7 +1416,7 @@
       }
     }
 
-    /* ================= 3. GENTLE SUDOKU ================= */
+    /* ================= 6. SUDOKU ================= */
     const SUDOKU_BANK = {
       4: [
         { p: "1004002003004001", s: "1234342123144123" },
@@ -1004,65 +1424,44 @@
         { p: "0301100300422010", s: "4321124331422413" }
       ],
       9: [
-        {
-          p: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
-          s: "534678912672195348198342567859761423426853791713924856961537284287419635345286179"
-        },
-        {
-          p: "000260701680070090190004500820100040004602900050003028009300074040050036703018000",
-          s: "435269781682571493197834562826195347374682915951743628519326874248957136763418259"
-        },
-        {
-          p: "020608000580009700000040000370000500600000004008000013000020000009800036000306090",
-          s: "123678945584239761967145328372461589691583274458792613836924157219857436745316892"
-        }
+        { p: "530070000600195000098000060800060003400803001700020006060000280000419005000080079", s: "534678912672195348198342567859761423426853791713924856961537284287419635345286179" },
+        { p: "000260701680070090190004500820100040004602900050003028009300074040050036703018000", s: "435269781682571493197834562826195347374682915951743628519326874248957136763418259" },
+        { p: "020608000580009700000040000370000500600000004008000013000020000009800036000306090", s: "123678945584239761967145328372461589691583274458792613836924157219857436745316892" }
       ]
     };
     let sSize = 4, sIdx = 0, sGiven = [], sBoard = [], sSol = "", sSel = null;
 
-    function openSudoku() { openView('sudokuView', 'Sudoku'); loadSudoku(sSize, sIdx); }
+    function openSudoku() { openView('sudokuView', 'Sudoku', 'sudoku'); loadSudoku(sSize, sIdx); }
     function setSudokuSize(sz) { sSize = sz; sIdx = 0; loadSudoku(sz, 0); }
     function shuffleSudoku() {
       const bank = SUDOKU_BANK[sSize];
       let next = Math.floor(Math.random() * bank.length);
       if (bank.length > 1 && next === sIdx) next = (next + 1) % bank.length;
-      sIdx = next;
-      loadSudoku(sSize, sIdx);
+      sIdx = next; loadSudoku(sSize, sIdx);
     }
     function loadSudoku(sz, idx) {
       document.getElementById('s4Btn').classList.toggle('active', sz === 4);
       document.getElementById('s9Btn').classList.toggle('active', sz === 9);
       const d = SUDOKU_BANK[sz][idx];
-      sGiven = d.p.split('');
-      sSol = d.s;
-      sBoard = [...sGiven];
-      sSel = null;
+      sGiven = d.p.split(''); sSol = d.s; sBoard = [...sGiven]; sSel = null;
       document.getElementById('sudokuGrid').className = `sudoku-grid size-${sz}`;
       document.getElementById('sudokuBanner').classList.add('hidden');
       document.getElementById('sudokuEndActions').classList.add('hidden');
-      buildSNumPad();
-      renderSudoku();
+      buildSNumPad(); renderSudoku();
     }
     function buildSNumPad() {
-      const p = document.getElementById('sudokuNumpad');
-      p.innerHTML = '';
+      const p = document.getElementById('sudokuNumpad'); p.innerHTML = '';
       for (let i = 1; i <= sSize; i++) {
-        const b = document.createElement('button');
-        b.className = 'num-btn'; b.textContent = i;
-        b.onclick = () => inputSudoku(String(i));
-        p.appendChild(b);
+        const b = document.createElement('button'); b.className = 'num-btn'; b.textContent = i;
+        b.onclick = () => inputSudoku(String(i)); p.appendChild(b);
       }
-      const e = document.createElement('button');
-      e.className = 'num-btn'; e.style.fontSize = '0.95rem'; e.textContent = 'Clear';
-      e.onclick = () => inputSudoku('0');
-      p.appendChild(e);
+      const e = document.createElement('button'); e.className = 'num-btn'; e.style.fontSize = '0.95rem'; e.textContent = 'Clear';
+      e.onclick = () => inputSudoku('0'); p.appendChild(e);
     }
     function renderSudoku() {
-      const g = document.getElementById('sudokuGrid');
-      g.innerHTML = '';
+      const g = document.getElementById('sudokuGrid'); g.innerHTML = '';
       sBoard.forEach((v, i) => {
-        const c = document.createElement('div');
-        c.className = 's-cell';
+        const c = document.createElement('div'); c.className = 's-cell';
         if (sGiven[i] !== '0') c.classList.add('given');
         if (i === sSel) c.classList.add('selected');
         if (v !== '0' && v !== sSol[i]) c.classList.add('nudge');
@@ -1073,8 +1472,7 @@
     }
     function inputSudoku(v) {
       if (sSel === null || sGiven[sSel] !== '0') return;
-      sBoard[sSel] = v;
-      renderSudoku();
+      sBoard[sSel] = v; renderSudoku();
       const won = sBoard.join('') === sSol;
       document.getElementById('sudokuBanner').classList.toggle('hidden', !won);
       document.getElementById('sudokuEndActions').classList.toggle('hidden', !won);
@@ -1083,8 +1481,7 @@
     function sudokuHint() {
       const idx = sBoard.findIndex((v, i) => v !== sSol[i]);
       if (idx === -1) return;
-      sSel = idx; sBoard[idx] = sSol[idx];
-      renderSudoku();
+      sSel = idx; sBoard[idx] = sSol[idx]; renderSudoku();
       if (sBoard.join('') === sSol) {
         document.getElementById('sudokuBanner').classList.remove('hidden');
         document.getElementById('sudokuEndActions').classList.remove('hidden');
@@ -1093,84 +1490,22 @@
     }
     function resetSudoku() { loadSudoku(sSize, sIdx); }
 
-    /* ================= 4. MINI CROSSWORD ================= */
+    /* ================= 7. MINI CROSSWORD ================= */
     const CW_BANK = [
-      {
-        grid: ["SPARE","PARED","AREAS","REAMS","EDGES"],
-        clues: {
-          across: [
-            { num: 1, text: "Extra tire in the trunk" },
-            { num: 6, text: "Peeled or trimmed down" },
-            { num: 7, text: "Regions or neighborhoods" },
-            { num: 8, text: "Large stacks of paper" },
-            { num: 9, text: "Borders or rims" }
-          ],
-          down: [
-            { num: 1, text: "Extra bowling knockdown" },
-            { num: 2, text: "Trimmed, like an apple" },
-            { num: 3, text: "Spaces or zones" },
-            { num: 4, text: "Packs of 500 sheets" },
-            { num: 5, text: "Outer borders" }
-          ]
-        }
-      },
-      {
-        grid: ["STARE","TAPED","APRON","RELIC","EDITS"],
-        clues: {
-          across: [
-            { num: 1, text: "Look steadily without blinking" },
-            { num: 6, text: "Recorded or sealed with Scotch" },
-            { num: 7, text: "Kitchen garment for cooking" },
-            { num: 8, text: "Object from the distant past" },
-            { num: 9, text: "Fixes or polishes writing" }
-          ],
-          down: [
-            { num: 1, text: "Gaze intently" },
-            { num: 2, text: "Fastened with adhesive" },
-            { num: 3, text: "Baker's cover-up" },
-            { num: 4, text: "Historical artifact" },
-            { num: 5, text: "Revisions to a draft" }
-          ]
-        }
-      },
-      {
-        grid: ["RATES","ABIDE","TIMER","EDITS","SENSE"],
-        clues: {
-          across: [
-            { num: 1, text: "Fees or scores" },
-            { num: 6, text: "Follow the rules (___ by)" },
-            { num: 7, text: "Oven countdown gadget" },
-            { num: 8, text: "Changes made to text" },
-            { num: 9, text: "Sight, sound, or touch" }
-          ],
-          down: [
-            { num: 1, text: "Evaluates or prices" },
-            { num: 2, text: "Tolerate or put up with" },
-            { num: 3, text: "Kitchen clock for baking" },
-            { num: 4, text: "Proofreading fixes" },
-            { num: 5, text: "Good judgment or meaning" }
-          ]
-        }
-      }
+      { grid: ["SPARE","PARED","AREAS","REAMS","EDGES"], clues: { across: [{num:1,text:"Extra tire in the trunk"},{num:6,text:"Peeled or trimmed down"},{num:7,text:"Regions or neighborhoods"},{num:8,text:"Large stacks of paper"},{num:9,text:"Borders or rims"}], down: [{num:1,text:"Extra bowling knockdown"},{num:2,text:"Trimmed, like an apple"},{num:3,text:"Spaces or zones"},{num:4,text:"Packs of 500 sheets"},{num:5,text:"Outer borders"}] } },
+      { grid: ["STARE","TAPED","APRON","RELIC","EDITS"], clues: { across: [{num:1,text:"Look steadily without blinking"},{num:6,text:"Recorded or sealed with Scotch"},{num:7,text:"Kitchen garment for cooking"},{num:8,text:"Object from the distant past"},{num:9,text:"Fixes or polishes writing"}], down: [{num:1,text:"Gaze intently"},{num:2,text:"Fastened with adhesive"},{num:3,text:"Baker's cover-up"},{num:4,text:"Historical artifact"},{num:5,text:"Revisions to a draft"}] } },
+      { grid: ["RATES","ABIDE","TIMER","EDITS","SENSE"], clues: { across: [{num:1,text:"Fees or scores"},{num:6,text:"Follow the rules (___ by)"},{num:7,text:"Oven countdown gadget"},{num:8,text:"Changes made to text"},{num:9,text:"Sight, sound, or touch"}], down: [{num:1,text:"Evaluates or prices"},{num:2,text:"Tolerate or put up with"},{num:3,text:"Kitchen clock for baking"},{num:4,text:"Proofreading fixes"},{num:5,text:"Good judgment or meaning"}] } }
     ];
     let cwIdx = 0, cwEntries = Array(25).fill(''), cwDir = 'across', cwSel = { r: 0, c: 0 }, cwNudge = false;
 
-    function openCrossword() {
-      openView('crosswordView', 'Mini Crossword');
-      buildCwKeyboard();
-      loadCw(cwIdx);
-    }
+    function openCrossword() { openView('crosswordView', 'Mini Crossword', 'crossword'); buildCwKeyboard(); loadCw(cwIdx); }
     function shuffleCrossword() {
       let next = Math.floor(Math.random() * CW_BANK.length);
       if (CW_BANK.length > 1 && next === cwIdx) next = (next + 1) % CW_BANK.length;
-      cwIdx = next;
-      loadCw(cwIdx);
+      cwIdx = next; loadCw(cwIdx);
     }
     function loadCw(idx) {
-      cwEntries = Array(25).fill('');
-      cwDir = 'across';
-      cwSel = { r: 0, c: 0 };
-      cwNudge = false;
+      cwEntries = Array(25).fill(''); cwDir = 'across'; cwSel = { r: 0, c: 0 }; cwNudge = false;
       document.getElementById('cwBanner').classList.add('hidden');
       document.getElementById('cwEndActions').classList.add('hidden');
       renderCw();
@@ -1181,16 +1516,12 @@
       ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].forEach((row, i) => {
         const d = document.createElement('div'); d.className = 'kb-row';
         row.split('').forEach(ch => {
-          const b = document.createElement('button');
-          b.className = 'kb-key'; b.textContent = ch;
-          b.onclick = () => inputCw(ch);
-          d.appendChild(b);
+          const b = document.createElement('button'); b.className = 'kb-key'; b.textContent = ch;
+          b.onclick = () => inputCw(ch); d.appendChild(b);
         });
         if (i === 2) {
-          const del = document.createElement('button');
-          del.className = 'kb-key wide'; del.textContent = '⌫';
-          del.onclick = () => inputCw('');
-          d.appendChild(del);
+          const del = document.createElement('button'); del.className = 'kb-key wide'; del.textContent = '⌫';
+          del.onclick = () => inputCw(''); d.appendChild(del);
         }
         kb.appendChild(d);
       });
@@ -1201,14 +1532,11 @@
       document.getElementById('cwDirLabel').textContent = cwDir === 'across' ? 'Across' : 'Down';
       const clue = cwDir === 'across' ? puz.clues.across[cwSel.r] : puz.clues.down[cwSel.c];
       document.getElementById('activeClueText').textContent = `${clue.num} ${cwDir==='across'?'Across':'Down'}: ${clue.text}`;
-
-      const g = document.getElementById('cwGrid');
-      g.innerHTML = '';
+      const g = document.getElementById('cwGrid'); g.innerHTML = '';
       for (let r = 0; r < 5; r++) {
         for (let c = 0; c < 5; c++) {
           const i = r*5 + c;
-          const cell = document.createElement('div');
-          cell.className = 'cw-cell';
+          const cell = document.createElement('div'); cell.className = 'cw-cell';
           if ((cwDir==='across' && r===cwSel.r) || (cwDir==='down' && c===cwSel.c)) cell.classList.add('active-word');
           if (r===cwSel.r && c===cwSel.c) cell.classList.add('selected');
           if (cwNudge && cwEntries[i] && cwEntries[i] !== puz.grid[r][c]) cell.classList.add('nudge');
@@ -1222,8 +1550,11 @@
       cwNudge = false;
       cwEntries[cwSel.r*5 + cwSel.c] = ch;
       if (ch) {
-        if (cwDir==='across' && cwSel.c<4) cwSel.c++;
-        else if (cwDir==='down' && cwSel.r<4) cwSel.r++;
+        if (cwDir === 'across') { if (cwSel.c < 4) cwSel.c++; else if (cwSel.r < 4) { cwSel.r++; cwSel.c = 0; } }
+        else { if (cwSel.r < 4) cwSel.r++; else if (cwSel.c < 4) { cwSel.c++; cwSel.r = 0; } }
+      } else {
+        if (cwDir === 'across') { if (cwSel.c > 0) cwSel.c--; else if (cwSel.r > 0) { cwSel.r--; cwSel.c = 4; } }
+        else { if (cwSel.r > 0) cwSel.r--; else if (cwSel.c > 0) { cwSel.c--; cwSel.r = 4; } }
       }
       renderCw();
       const won = cwEntries.join('') === CW_BANK[cwIdx].grid.join('');
@@ -1233,8 +1564,7 @@
     }
     function cwHint() {
       const puz = CW_BANK[cwIdx];
-      cwEntries[cwSel.r*5 + cwSel.c] = puz.grid[cwSel.r][cwSel.c];
-      renderCw();
+      cwEntries[cwSel.r*5 + cwSel.c] = puz.grid[cwSel.r][cwSel.c]; renderCw();
       if (cwEntries.join('') === puz.grid.join('')) {
         document.getElementById('cwBanner').classList.remove('hidden');
         document.getElementById('cwEndActions').classList.remove('hidden');
@@ -1243,7 +1573,6 @@
     }
     function cwCheck() { cwNudge = true; renderCw(); }
 
-    /* Register Service Worker */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
